@@ -1,0 +1,40 @@
+# Plan de implementación
+
+Cada tarea principal corresponde a un issue de tipo Feature y a una rama `feature/*`.
+
+- [x] 1. Fundamentos (issue 1)
+- [x] 2. Especificación (issue 2)
+- [ ] 3. Generación determinista y bronce (issue 3)
+  - [ ] 3.1 Perfiles, catálogos y calendario fiscal
+    - _Requirements: 1.3, 1.4, 2.4, 9.2_
+  - [ ] 3.2 Generador de maestros y hechos
+    - _Requirements: 1.1, 1.2, 1.5, 2.1_
+  - [ ] 3.3 Escritura por mes con control y reanudación
+    - _Requirements: 1.6_
+- [ ] 4. Plata y oro (issue 4)
+  - [ ] 4.1 Limpieza y unificación de ventas en plata
+    - _Requirements: 2.2_
+  - [ ] 4.2 Dimensiones y hechos de oro
+    - _Requirements: 2.3, 2.4_
+  - [ ] 4.3 Controles de calidad
+    - _Requirements: 2.5_
+- [ ] 5. Escenario antes (issue 5)
+  - _Requirements: 3.1, 3.2, 3.3, 3.4_
+- [ ] 6. Capa semántica (issue 6)
+  - [ ] 6.1 Metric views y funciones
+    - _Requirements: 4.1, 4.2, 4.3, 4.4_
+  - [ ] 6.2 Comentarios y llaves
+    - _Requirements: 4.5_
+- [ ] 7. Unity Ontology (issue 7)
+  - [ ] 7.1 Dominios, pages y certificación
+    - _Requirements: 5.1, 5.2, 5.3, 5.6, 5.7_
+  - [ ] 7.2 Genie Agent y tablero certificado
+    - _Requirements: 5.4, 5.5, 5.7_
+- [ ] 8. Jobs y restablecimiento (issue 8)
+  - _Requirements: 6.1, 6.2, 6.3, 9.1_
+- [ ] 9. Evaluación (issue 9)
+  - _Requirements: 7.1, 7.2, 7.3, 7.4_
+- [ ] 10. Guía de negocio y documentación (issue 10)
+  - _Requirements: 8.1, 8.2, 8.3, 8.4, 9.3_
+
+## Notas de implementación
