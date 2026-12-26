@@ -9,7 +9,7 @@ Esta guía es para la persona que prepara el laboratorio. Las preguntas a Genie 
 | Unity Catalog y cómputo serverless | Incluidos | Deben estar activos en el workspace |
 | SQL warehouse | Uno de tamaño 2X-Small, ya creado | Cualquiera donde tenga `CAN USE` |
 | Crear un catálogo | Permitido | Permiso `CREATE CATALOG`, o un catálogo existente donde pueda crear esquemas |
-| Publicar dominios y pages | Por confirmar en su cuenta | Permiso `MANAGE DISCOVER` |
+| Publicar dominios y pages | Comprobado por API en diciembre de 2026 | Permiso `MANAGE DISCOVER` |
 | Genie One | Por confirmar en su cuenta | [Habilitado por el administrador](https://docs.databricks.com/aws/en/genie-one/enable-genie-one) |
 
 No hay que instalar librerías ni descargar datos: el código genera todo dentro del workspace.
@@ -29,6 +29,8 @@ No hay que instalar librerías ni descargar datos: el código genera todo dentro
 | `demo` | 1,2 millones | Proporcional | 20.000 | Comprobar permisos en pocos minutos |
 
 Todos los perfiles cubren 35 meses, de enero de 2024 a noviembre de 2026. **Empiece por `demo`** para comprobar los permisos. Al cambiar de perfil, las tablas se reemplazan por completo.
+
+En Free Edition, el job del antes tardó 21 minutos con `demo` y 25 minutos con `completo`. La mayor parte del tiempo es la escritura de los 35 meses, no el volumen.
 
 Free Edition tiene una [cuota diaria de cómputo](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations). Si se agota durante el perfil `completo`, vuelva a ejecutar el mismo job al día siguiente: la carga continúa en el primer mes pendiente.
 
@@ -79,7 +81,8 @@ Lo que Genie One aprendió de consultas anteriores [no se edita directamente](ht
 
 - El repositorio contiene las reglas de negocio en `ontologia/` y en `docs/`. Si el workspace indexa archivos para Genie One, el antes podría verse influido. Compruébelo en las citas. En Azure o AWS, haga las preguntas con un usuario sin acceso a la carpeta del repositorio.
 - Los jobs usan los notebooks de la carpeta del workspace. Tras actualizarla con **Pull**, no hace falta volver a crearlos. Si mueve la carpeta, ejecute otra vez `ejecutar_laboratorio`.
-- La documentación nombra los subdominios como `Padre/Hijo`, pero las etiquetas gobernadas no admiten la barra. El código prueba ambas formas.
+- La documentación nombra los subdominios como `Padre/Hijo`, pero la de etiquetas gobernadas indica que no se admite la barra. En Free Edition la barra funcionó. Si otro workspace la rechaza, el código usa un nombre sin barra.
+- Los jobs guardan el perfil elegido al crearlos. Ejecutar de nuevo el job del antes con otro perfil reemplaza los datos.
 
 ## Desarrollo y pruebas
 

@@ -184,7 +184,8 @@ def mv_inventario(lab: Laboratorio) -> dict:
             _medida("unidades_cierre", f"SUM(source.cant_exist) FILTER (WHERE {cierre})", "Unidades al cierre",
                     "Unidades del último corte del mes. Requiere filtrar o agrupar por un solo mes.", ENTERO,
                     ("existencias", "stock", "unidades en inventario")),
-            _medida("tasa_quiebre", "COUNT(*) FILTER (WHERE source.cant_exist = 0) / COUNT(*)", "Tasa de quiebre",
+            _medida("tasa_quiebre", "COUNT(*) FILTER (WHERE source.cant_exist = 0) / NULLIF(COUNT(*), 0)",
+                    "Tasa de quiebre",
                     "Registros de producto y tienda sin existencia entre el total de registros.", PORCENTAJE,
                     ("quiebre de stock", "faltantes", "agotados", "stockout", "rotura de stock")),
             _medida("unidades_recibidas", "SUM(source.cant_recib)", "Unidades recibidas",
@@ -290,8 +291,15 @@ def metric_views(lab: Laboratorio) -> dict[str, dict]:
     }
 
 
+class _SinReferencias(yaml.SafeDumper):
+    """Escribe completo cada valor repetido. Databricks no admite las anclas de YAML."""
+
+    def ignore_aliases(self, data):
+        return True
+
+
 def a_yaml(definicion: dict) -> str:
-    return yaml.safe_dump(definicion, allow_unicode=True, sort_keys=False, width=10_000)
+    return yaml.dump(definicion, Dumper=_SinReferencias, allow_unicode=True, sort_keys=False, width=10_000)
 
 
 def sentencias_metric_views(lab: Laboratorio) -> list[str]:

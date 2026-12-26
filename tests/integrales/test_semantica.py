@@ -45,6 +45,7 @@ def medida(spark, vista, nombre, filtro="TRUE"):
         ("P08", "mv_ventas", "clientes_con_compra", "fecha > '2024-11-30' AND fecha <= '2025-11-30'", 1),
         ("P09", "mv_inventario", "inventario_cierre_usd", "mes = '2025-11-01'", 1),
         ("P10", "mv_desempeno_tienda", "rotacion_inventario", "anio = 2025", 1),
+        ("P12", "mv_inventario", "tasa_quiebre", "mes = '2025-11-01'", 100),
         ("P13", "mv_desempeno_tienda", "tasa_conversion", "anio = 2025", 100),
         ("P14", "mv_desempeno_tienda", "ventas_por_m2", "anio = 2025", 1),
         ("P15", "mv_desempeno_tienda", "cumplimiento_presupuesto", "anio = 2025", 100),
@@ -135,3 +136,24 @@ def test_las_consultas_oficiales_coinciden_con_la_referencia(spark, lab, vistas,
         parche.setattr(referencia, "PREGUNTAS", [p for p in PREGUNTAS if p.id in comparables])
         oficial = referencia.oficial(spark, lab)
     assert referencia.diferencias({p: verdad[p] for p in comparables}, oficial) == []
+
+
+@pytest.mark.parametrize(
+    ("apertura", "cierre", "esperado"),
+    [
+        ("2020-05-10", None, 2022),
+        ("2023-12-01", None, 2025),  # cumple justo 13 meses el 1 de enero de 2025
+        ("2023-12-02", None, 2026),  # le falta un día
+        ("2020-05-10", "2025-06-30", None),  # una tienda cerrada nunca es comparable
+    ],
+)
+def test_primer_anio_en_que_una_tienda_es_comparable(spark, apertura, cierre, esperado):
+    fin = f"DATE'{cierre}'" if cierre else "CAST(NULL AS DATE)"
+    tienda = f"SELECT DATE'{apertura}' AS fecha_apertura, {fin} AS fecha_cierre"
+    assert spark.sql(f"SELECT {s.ANIO_COMPARABLE} FROM ({tienda}) dim_tienda").first()[0] == esperado
+
+
+def test_un_periodo_sin_datos_no_provoca_un_error(spark, lab, vistas):
+    for nombre, definicion in s.metric_views(lab).items():
+        medidas = ", ".join(f"MEASURE({m['name']})" for m in definicion["measures"])
+        assert spark.sql(f"SELECT {medidas} FROM {vistas[nombre]} WHERE fecha = '1999-01-01'").first()

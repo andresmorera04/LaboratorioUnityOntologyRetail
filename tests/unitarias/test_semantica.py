@@ -46,3 +46,9 @@ def test_quitar_la_documentacion_no_agrega_llaves(lab):
 def test_la_documentacion_no_modifica_datos(lab):
     sentencias = s.sentencias_comentarios(lab) + s.sentencias_llaves(lab)
     assert all(re.match(r"COMMENT ON TABLE|ALTER TABLE", x) for x in sentencias)
+
+
+def test_el_yaml_no_usa_referencias(lab):
+    """Databricks rechaza las anclas (&id001) que PyYAML crea al repetir un formato."""
+    for definicion in s.metric_views(lab).values():
+        assert not re.search(r"[&*]id\d+", s.a_yaml(definicion))
