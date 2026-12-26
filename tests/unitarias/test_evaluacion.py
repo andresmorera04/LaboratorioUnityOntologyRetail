@@ -49,6 +49,8 @@ def test_un_texto_sin_numero_no_tiene_lectura_y_no_es_correcto(texto):
         ("P02", "29,1 %", True),
         ("P02", "0,2906", True),
         ("P02", "0,29 %", False),
+        ("P02", "29,34 %", True),  # 0,97 % de diferencia
+        ("P02", "29,40 %", False),  # 1,18 % de diferencia
         ("P04", "0,9 %", True),
         ("P04", "5,65 %", False),
         ("P04", "1 %", False),

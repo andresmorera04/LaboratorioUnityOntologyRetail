@@ -7,6 +7,7 @@ from api_simulada import ApiSimulada
 
 from lab_retail import agente
 from lab_retail.preguntas import PREGUNTAS
+from lab_retail.semantica import metric_views
 
 
 def con_id(nodo):
@@ -40,3 +41,11 @@ def test_publicar_dos_veces_actualiza_el_mismo_agente(lab):
     assert agente.publicar(api, lab, "abc") == agente.publicar(api, lab, "abc")
     cuerpo = next(c for m, r, c in api.llamadas if m == "POST" and r == agente.RUTA)
     assert json.loads(cuerpo["serialized_space"])["version"] == 2
+
+
+def test_los_snippets_cubren_los_filtros_del_negocio(lab):
+    filtros = agente.definicion(lab)["instructions"]["sql_snippets"]["filters"]
+    assert {f["display_name"] for f in filtros} == {"Ventas digitales", "Tiendas físicas", "Marca propia"}
+    campos = {c["name"] for c in metric_views(lab)["mv_ventas"]["fields"]}
+    for filtro in filtros:
+        assert filtro["sql"][0].split()[0].removeprefix("mv_ventas.") in campos

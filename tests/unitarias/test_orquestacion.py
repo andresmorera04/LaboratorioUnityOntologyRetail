@@ -55,3 +55,11 @@ def test_publicar_dos_veces_no_duplica_los_jobs(lab):
     assert api.recursos[f"{o.RUTA}/list/{primero[o.ANTES]}"]["settings"]["tasks"][0]["notebook_task"][
         "notebook_path"
     ].startswith("/otra/")
+
+
+def test_cada_capa_espera_a_todas_las_cargas_de_la_anterior(jobs):
+    depende = {t["task_key"]: {d["task_key"] for d in t["depends_on"]} for j in jobs.values() for t in j["tasks"]}
+    assert depende["plata"] == {"bronce_ventas", "bronce_operacion"}
+    assert (depende["oro"], depende["escenario_antes"]) == ({"plata"}, {"oro"})
+    assert depende["ontologia"] == {"agente_y_tablero"}
+    assert depende["agente_y_tablero"] == depende["validar"] == {"capa_semantica"}
