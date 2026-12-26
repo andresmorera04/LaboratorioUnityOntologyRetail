@@ -77,7 +77,7 @@ def calcular(spark: SparkSession, lab: Laboratorio, anio: int = ANIO) -> dict[st
 
     inventario = oro("fct_inventario_semanal").withColumn("valor", F.col("cant_exist") * F.col("costo_unit_usd"))
     al_cierre = inventario.where(F.col("fecha_corte") == ULTIMO_CORTE).agg(F.sum("valor")).first()[0]
-    noviembre = inventario.where(F.trunc("fecha_corte", "month") == date(2026, 11, 1)).agg(
+    noviembre = inventario.where(F.trunc("fecha_corte", "month") == ULTIMO_CORTE.replace(day=1)).agg(
         F.avg((F.col("cant_exist") == 0).cast("double"))
     ).first()[0]
     inventario_anio = inventario.where(F.year("fecha_corte") == anio)
