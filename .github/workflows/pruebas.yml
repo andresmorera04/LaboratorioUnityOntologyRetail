@@ -27,6 +27,6 @@ jobs:
       - name: Instalar dependencias
         run: pip install -e ".[pruebas]"
       - name: Revisar estilo
-        run: ruff check src tests scripts
+        run: ruff check .
       - name: Ejecutar la suite de pruebas
         run: pytest -n 4

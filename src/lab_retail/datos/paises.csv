@@ -1,0 +1,250 @@
+cod_pais,cod_pais_iso3,cod_numerico,nombre_pais,region,moneda
+AD,AND,20,Andorra,Europa,EUR
+AE,ARE,784,Emiratos Árabes Unidos,Asia,AED
+AF,AFG,4,Afganistán,Asia,AFN
+AG,ATG,28,Antigua y Barbuda,América,XCD
+AI,AIA,660,Anguila,América,XCD
+AL,ALB,8,Albania,Europa,ALL
+AM,ARM,51,Armenia,Asia,AMD
+AO,AGO,24,Angola,África,AOA
+AQ,ATA,10,Antártida,Antártida,XXX
+AR,ARG,32,Argentina,América,ARS
+AS,ASM,16,Samoa Americana,Oceanía,USD
+AT,AUT,40,Austria,Europa,EUR
+AU,AUS,36,Australia,Oceanía,AUD
+AW,ABW,533,Aruba,América,AWG
+AX,ALA,248,Islas Aland,Europa,EUR
+AZ,AZE,31,Azerbaiyán,Asia,AZN
+BA,BIH,70,Bosnia y Herzegovina,Europa,BAM
+BB,BRB,52,Barbados,América,BBD
+BD,BGD,50,Bangladés,Asia,BDT
+BE,BEL,56,Bélgica,Europa,EUR
+BF,BFA,854,Burkina Faso,África,XOF
+BG,BGR,100,Bulgaria,Europa,EUR
+BH,BHR,48,Baréin,Asia,BHD
+BI,BDI,108,Burundi,África,BIF
+BJ,BEN,204,Benín,África,XOF
+BL,BLM,652,San Bartolomé,América,EUR
+BM,BMU,60,Bermudas,América,BMD
+BN,BRN,96,Brunéi,Asia,BND
+BO,BOL,68,Bolivia,América,BOB
+BQ,BES,535,Caribe neerlandés,América,USD
+BR,BRA,76,Brasil,América,BRL
+BS,BHS,44,Bahamas,América,BSD
+BT,BTN,64,Bután,Asia,INR
+BV,BVT,74,Isla Bouvet,Antártida,NOK
+BW,BWA,72,Botsuana,África,BWP
+BY,BLR,112,Bielorrusia,Europa,BYN
+BZ,BLZ,84,Belice,América,BZD
+CA,CAN,124,Canadá,América,CAD
+CC,CCK,166,Islas Cocos,Asia,AUD
+CD,COD,180,República Democrática del Congo,África,CDF
+CF,CAF,140,República Centroafricana,África,XAF
+CG,COG,178,Congo,África,XAF
+CH,CHE,756,Suiza,Europa,CHF
+CI,CIV,384,Côte d’Ivoire,África,XOF
+CK,COK,184,Islas Cook,Oceanía,NZD
+CL,CHL,152,Chile,América,CLP
+CM,CMR,120,Camerún,África,XAF
+CN,CHN,156,China,Asia,CNY
+CO,COL,170,Colombia,América,COP
+CR,CRI,188,Costa Rica,América,CRC
+CU,CUB,192,Cuba,América,CUP
+CV,CPV,132,Cabo Verde,África,CVE
+CW,CUW,531,Curazao,América,XCG
+CX,CXR,162,Isla de Navidad,Asia,AUD
+CY,CYP,196,Chipre,Asia,EUR
+CZ,CZE,203,Chequia,Europa,CZK
+DE,DEU,276,Alemania,Europa,EUR
+DJ,DJI,262,Yibuti,África,DJF
+DK,DNK,208,Dinamarca,Europa,DKK
+DM,DMA,212,Dominica,América,XCD
+DO,DOM,214,República Dominicana,América,DOP
+DZ,DZA,12,Argelia,África,DZD
+EC,ECU,218,Ecuador,América,USD
+EE,EST,233,Estonia,Europa,EUR
+EG,EGY,818,Egipto,África,EGP
+EH,ESH,732,Sáhara Occidental,África,MAD
+ER,ERI,232,Eritrea,África,ERN
+ES,ESP,724,España,Europa,EUR
+ET,ETH,231,Etiopía,África,ETB
+FI,FIN,246,Finlandia,Europa,EUR
+FJ,FJI,242,Fiyi,Oceanía,FJD
+FK,FLK,238,Islas Malvinas,América,FKP
+FM,FSM,583,Micronesia,Oceanía,USD
+FO,FRO,234,Islas Feroe,Europa,DKK
+FR,FRA,250,Francia,Europa,EUR
+GA,GAB,266,Gabón,África,XAF
+GB,GBR,826,Reino Unido,Europa,GBP
+GD,GRD,308,Granada,América,XCD
+GE,GEO,268,Georgia,Asia,GEL
+GF,GUF,254,Guayana Francesa,América,EUR
+GG,GGY,831,Guernesey,Europa,GBP
+GH,GHA,288,Ghana,África,GHS
+GI,GIB,292,Gibraltar,Europa,GIP
+GL,GRL,304,Groenlandia,América,DKK
+GM,GMB,270,Gambia,África,GMD
+GN,GIN,324,Guinea,África,GNF
+GP,GLP,312,Guadalupe,América,EUR
+GQ,GNQ,226,Guinea Ecuatorial,África,XAF
+GR,GRC,300,Grecia,Europa,EUR
+GS,SGS,239,Islas Georgia del Sur y Sandwich del Sur,Antártida,GBP
+GT,GTM,320,Guatemala,América,GTQ
+GU,GUM,316,Guam,Oceanía,USD
+GW,GNB,624,Guinea-Bisáu,África,XOF
+GY,GUY,328,Guyana,América,GYD
+HK,HKG,344,RAE de Hong Kong (China),Asia,HKD
+HM,HMD,334,Islas Heard y McDonald,Antártida,AUD
+HN,HND,340,Honduras,América,HNL
+HR,HRV,191,Croacia,Europa,EUR
+HT,HTI,332,Haití,América,HTG
+HU,HUN,348,Hungría,Europa,HUF
+ID,IDN,360,Indonesia,Asia,IDR
+IE,IRL,372,Irlanda,Europa,EUR
+IL,ISR,376,Israel,Asia,ILS
+IM,IMN,833,Isla de Man,Europa,GBP
+IN,IND,356,India,Asia,INR
+IO,IOT,86,Territorio Británico del Océano Índico,África,USD
+IQ,IRQ,368,Irak,Asia,IQD
+IR,IRN,364,Irán,Asia,IRR
+IS,ISL,352,Islandia,Europa,ISK
+IT,ITA,380,Italia,Europa,EUR
+JE,JEY,832,Jersey,Europa,GBP
+JM,JAM,388,Jamaica,América,JMD
+JO,JOR,400,Jordania,Asia,JOD
+JP,JPN,392,Japón,Asia,JPY
+KE,KEN,404,Kenia,África,KES
+KG,KGZ,417,Kirguistán,Asia,KGS
+KH,KHM,116,Camboya,Asia,KHR
+KI,KIR,296,Kiribati,Oceanía,AUD
+KM,COM,174,Comoras,África,KMF
+KN,KNA,659,San Cristóbal y Nieves,América,XCD
+KP,PRK,408,Corea del Norte,Asia,KPW
+KR,KOR,410,Corea del Sur,Asia,KRW
+KW,KWT,414,Kuwait,Asia,KWD
+KY,CYM,136,Islas Caimán,América,KYD
+KZ,KAZ,398,Kazajistán,Asia,KZT
+LA,LAO,418,Laos,Asia,LAK
+LB,LBN,422,Líbano,Asia,LBP
+LC,LCA,662,Santa Lucía,América,XCD
+LI,LIE,438,Liechtenstein,Europa,CHF
+LK,LKA,144,Sri Lanka,Asia,LKR
+LR,LBR,430,Liberia,África,LRD
+LS,LSO,426,Lesoto,África,ZAR
+LT,LTU,440,Lituania,Europa,EUR
+LU,LUX,442,Luxemburgo,Europa,EUR
+LV,LVA,428,Letonia,Europa,EUR
+LY,LBY,434,Libia,África,LYD
+MA,MAR,504,Marruecos,África,MAD
+MC,MCO,492,Mónaco,Europa,EUR
+MD,MDA,498,Moldavia,Europa,MDL
+ME,MNE,499,Montenegro,Europa,EUR
+MF,MAF,663,San Martín,América,EUR
+MG,MDG,450,Madagascar,África,MGA
+MH,MHL,584,Islas Marshall,Oceanía,USD
+MK,MKD,807,Macedonia del Norte,Europa,MKD
+ML,MLI,466,Mali,África,XOF
+MM,MMR,104,Myanmar (Birmania),Asia,MMK
+MN,MNG,496,Mongolia,Asia,MNT
+MO,MAC,446,RAE de Macao (China),Asia,MOP
+MP,MNP,580,Islas Marianas del Norte,Oceanía,USD
+MQ,MTQ,474,Martinica,América,EUR
+MR,MRT,478,Mauritania,África,MRU
+MS,MSR,500,Montserrat,América,XCD
+MT,MLT,470,Malta,Europa,EUR
+MU,MUS,480,Mauricio,África,MUR
+MV,MDV,462,Maldivas,Asia,MVR
+MW,MWI,454,Malaui,África,MWK
+MX,MEX,484,México,América,MXN
+MY,MYS,458,Malasia,Asia,MYR
+MZ,MOZ,508,Mozambique,África,MZN
+NA,NAM,516,Namibia,África,ZAR
+NC,NCL,540,Nueva Caledonia,Oceanía,XPF
+NE,NER,562,Níger,África,XOF
+NF,NFK,574,Isla Norfolk,Oceanía,AUD
+NG,NGA,566,Nigeria,África,NGN
+NI,NIC,558,Nicaragua,América,NIO
+NL,NLD,528,Países Bajos,Europa,EUR
+NO,NOR,578,Noruega,Europa,NOK
+NP,NPL,524,Nepal,Asia,NPR
+NR,NRU,520,Nauru,Oceanía,AUD
+NU,NIU,570,Niue,Oceanía,NZD
+NZ,NZL,554,Nueva Zelanda,Oceanía,NZD
+OM,OMN,512,Omán,Asia,OMR
+PA,PAN,591,Panamá,América,PAB
+PE,PER,604,Perú,América,PEN
+PF,PYF,258,Polinesia Francesa,Oceanía,XPF
+PG,PNG,598,Papúa Nueva Guinea,Oceanía,PGK
+PH,PHL,608,Filipinas,Asia,PHP
+PK,PAK,586,Pakistán,Asia,PKR
+PL,POL,616,Polonia,Europa,PLN
+PM,SPM,666,San Pedro y Miquelón,América,EUR
+PN,PCN,612,Islas Pitcairn,Oceanía,NZD
+PR,PRI,630,Puerto Rico,América,USD
+PS,PSE,275,Territorios Palestinos,Asia,ILS
+PT,PRT,620,Portugal,Europa,EUR
+PW,PLW,585,Palaos,Oceanía,USD
+PY,PRY,600,Paraguay,América,PYG
+QA,QAT,634,Catar,Asia,QAR
+RE,REU,638,Reunión,África,EUR
+RO,ROU,642,Rumanía,Europa,RON
+RS,SRB,688,Serbia,Europa,RSD
+RU,RUS,643,Rusia,Europa,RUB
+RW,RWA,646,Ruanda,África,RWF
+SA,SAU,682,Arabia Saudí,Asia,SAR
+SB,SLB,90,Islas Salomón,Oceanía,SBD
+SC,SYC,690,Seychelles,África,SCR
+SD,SDN,729,Sudán,África,SDG
+SE,SWE,752,Suecia,Europa,SEK
+SG,SGP,702,Singapur,Asia,SGD
+SH,SHN,654,Santa Elena,África,SHP
+SI,SVN,705,Eslovenia,Europa,EUR
+SJ,SJM,744,Svalbard y Jan Mayen,Europa,NOK
+SK,SVK,703,Eslovaquia,Europa,EUR
+SL,SLE,694,Sierra Leona,África,SLE
+SM,SMR,674,San Marino,Europa,EUR
+SN,SEN,686,Senegal,África,XOF
+SO,SOM,706,Somalia,África,SOS
+SR,SUR,740,Surinam,América,SRD
+SS,SSD,728,Sudán del Sur,África,SSP
+ST,STP,678,Santo Tomé y Príncipe,África,STN
+SV,SLV,222,El Salvador,América,USD
+SX,SXM,534,Sint Maarten,América,XCG
+SY,SYR,760,Siria,Asia,SYP
+SZ,SWZ,748,Esuatini,África,SZL
+TC,TCA,796,Islas Turcas y Caicos,América,USD
+TD,TCD,148,Chad,África,XAF
+TF,ATF,260,Territorios Australes Franceses,África,EUR
+TG,TGO,768,Togo,África,XOF
+TH,THA,764,Tailandia,Asia,THB
+TJ,TJK,762,Tayikistán,Asia,TJS
+TK,TKL,772,Tokelau,Oceanía,NZD
+TL,TLS,626,Timor-Leste,Asia,USD
+TM,TKM,795,Turkmenistán,Asia,TMT
+TN,TUN,788,Túnez,África,TND
+TO,TON,776,Tonga,Oceanía,TOP
+TR,TUR,792,Turquía,Asia,TRY
+TT,TTO,780,Trinidad y Tobago,América,TTD
+TV,TUV,798,Tuvalu,Oceanía,AUD
+TW,TWN,158,Taiwán,Asia,TWD
+TZ,TZA,834,Tanzania,África,TZS
+UA,UKR,804,Ucrania,Europa,UAH
+UG,UGA,800,Uganda,África,UGX
+UM,UMI,581,Islas menores alejadas de EE. UU.,Oceanía,USD
+US,USA,840,Estados Unidos,América,USD
+UY,URY,858,Uruguay,América,UYU
+UZ,UZB,860,Uzbekistán,Asia,UZS
+VA,VAT,336,Ciudad del Vaticano,Europa,EUR
+VC,VCT,670,San Vicente y las Granadinas,América,XCD
+VE,VEN,862,Venezuela,América,VES
+VG,VGB,92,Islas Vírgenes Británicas,América,USD
+VI,VIR,850,Islas Vírgenes de EE. UU.,América,USD
+VN,VNM,704,Vietnam,Asia,VND
+VU,VUT,548,Vanuatu,Oceanía,VUV
+WF,WLF,876,Wallis y Futuna,Oceanía,XPF
+WS,WSM,882,Samoa,Oceanía,WST
+YE,YEM,887,Yemen,Asia,YER
+YT,MYT,175,Mayotte,África,EUR
+ZA,ZAF,710,Sudáfrica,África,ZAR
+ZM,ZMB,894,Zambia,África,ZMW
+ZW,ZWE,716,Zimbabue,África,USD

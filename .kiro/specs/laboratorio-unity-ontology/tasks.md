@@ -4,12 +4,12 @@ Cada tarea principal corresponde a un issue de tipo Feature y a una rama `featur
 
 - [x] 1. Fundamentos (issue 1)
 - [x] 2. Especificación (issue 2)
-- [ ] 3. Generación determinista y bronce (issue 3)
-  - [ ] 3.1 Perfiles, catálogos y calendario fiscal
+- [x] 3. Generación determinista y bronce (issue 3)
+  - [x] 3.1 Perfiles, catálogos y calendario fiscal
     - _Requirements: 1.3, 1.4, 2.4, 9.2_
-  - [ ] 3.2 Generador de maestros y hechos
+  - [x] 3.2 Generador de maestros y hechos
     - _Requirements: 1.1, 1.2, 1.5, 2.1_
-  - [ ] 3.3 Escritura por mes con control y reanudación
+  - [x] 3.3 Escritura por mes con control y reanudación
     - _Requirements: 1.6_
 - [ ] 4. Plata y oro (issue 4)
   - [ ] 4.1 Limpieza y unificación de ventas en plata
