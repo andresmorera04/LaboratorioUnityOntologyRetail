@@ -1,0 +1,33 @@
+# El primer dominio es el principal. Los demás son sus subdominios.
+- clave: raiz
+  nombre: Andina Retail
+  subtitulo: Definiciones oficiales de la operación retail
+  descripcion: >-
+    Punto de partida para cualquier pregunta sobre ventas, inventario, clientes y tiendas de Andina Retail.
+    Reúne las metric views, el Genie Agent, el tablero oficial y las reglas de negocio aprobadas.
+  icono: BASKET
+  activos: [mv_ventas, mv_inventario, mv_desempeno_tienda]
+- clave: ventas
+  nombre: Ventas
+  subtitulo: Ventas netas, margen, devoluciones y ventas comparables
+  descripcion: Indicadores comerciales en USD, sin impuesto y netos de devoluciones.
+  icono: RECEIPT
+  activos: [mv_ventas, crecimiento_ventas_comparables]
+- clave: inventario
+  nombre: Inventario
+  subtitulo: Existencias, rotación, GMROI y quiebres
+  descripcion: Indicadores de existencias calculados sobre cortes semanales valorados a costo.
+  icono: PACKAGE
+  activos: [mv_inventario, mv_desempeno_tienda]
+- clave: clientes
+  nombre: Clientes
+  subtitulo: Clientes físicos y jurídicos, y su actividad
+  descripcion: Reglas para identificar y contar clientes activos.
+  icono: USERS_THREE
+  activos: [mv_ventas, clientes_activos]
+- clave: tiendas
+  nombre: Tiendas
+  subtitulo: Conversión, productividad y cumplimiento del presupuesto
+  descripcion: Indicadores de operación de la red de tiendas físicas.
+  icono: CITY
+  activos: [mv_desempeno_tienda]

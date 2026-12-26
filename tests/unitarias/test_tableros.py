@@ -34,8 +34,14 @@ def comprobar(definicion):
         assert usados == campos
 
 
-def test_tablero_heredado_bien_formado(lab):
-    comprobar(t.heredado(lab))
+@pytest.mark.parametrize("definir", [t.heredado, t.oficial])
+def test_tableros_bien_formados(lab, definir):
+    comprobar(definir(lab))
+
+
+def test_el_tablero_oficial_solo_usa_la_capa_semantica(lab):
+    consultas = "".join("".join(c["queryLines"]) for c in t.oficial(lab)["datasets"])
+    assert ".oro." not in consultas and ".heredado." not in consultas
 
 
 def test_publicar_dos_veces_actualiza_el_mismo_tablero(lab):

@@ -6,8 +6,9 @@ from datetime import date
 import metric_view_local
 import pytest
 
-from lab_retail import referencia
+from lab_retail import agente, referencia, tableros
 from lab_retail import semantica as s
+from lab_retail.preguntas import PREGUNTAS
 
 SEPTIEMBRE_A_NOVIEMBRE = "fecha BETWEEN '2025-09-01' AND '2025-11-30'"
 
@@ -111,3 +112,15 @@ def test_los_comentarios_se_aplican_y_se_retiran(spark, lab, vistas):
     for sentencia in s.sentencias_comentarios(lab, quitar=True):
         spark.sql(sentencia)
     assert not comentario()
+
+
+def test_las_consultas_oficiales_son_validas(spark, lab, vistas):
+    """Preguntas de la evaluación, ejemplos del agente y tablero oficial: todas deben resolverse."""
+    for sentencia in s.sentencias_funciones(lab):
+        spark.sql(sentencia)
+    esquema = lab.esquema("semantica")
+    consultas = [p.consulta(lab) for p in PREGUNTAS]
+    consultas += [sql.format(s=esquema) for _, sql in agente.EJEMPLOS]
+    consultas += ["".join(c["queryLines"]) for c in tableros.oficial(lab)["datasets"]]
+    for consulta in consultas:
+        assert spark.sql(consulta).columns
