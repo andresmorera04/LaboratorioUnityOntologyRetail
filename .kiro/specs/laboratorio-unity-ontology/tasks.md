@@ -11,12 +11,12 @@ Cada tarea principal corresponde a un issue de tipo Feature y a una rama `featur
     - _Requirements: 1.1, 1.2, 1.5, 2.1_
   - [x] 3.3 Escritura por mes con control y reanudación
     - _Requirements: 1.6_
-- [ ] 4. Plata y oro (issue 4)
-  - [ ] 4.1 Limpieza y unificación de ventas en plata
+- [x] 4. Plata y oro (issue 4)
+  - [x] 4.1 Limpieza y unificación de ventas en plata
     - _Requirements: 2.2_
-  - [ ] 4.2 Dimensiones y hechos de oro
+  - [x] 4.2 Dimensiones y hechos de oro
     - _Requirements: 2.3, 2.4_
-  - [ ] 4.3 Controles de calidad
+  - [x] 4.3 Controles de calidad
     - _Requirements: 2.5_
 - [ ] 5. Escenario antes (issue 5)
   - _Requirements: 3.1, 3.2, 3.3, 3.4_
