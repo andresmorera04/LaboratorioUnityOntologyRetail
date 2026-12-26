@@ -23,6 +23,8 @@ class ApiSimulada:
         for patron, error in self.fallas.items():
             if re.search(patron, f"{metodo} {ruta} {cuerpo}"):
                 raise error
+        if ruta.startswith("/api/2.2/jobs/"):
+            return self._job(ruta.rsplit("/", 1)[1], cuerpo)
         if metodo == "POST" and not ruta.endswith("/published"):
             return self._crear(ruta, cuerpo, consulta or {})
         if metodo == "PATCH":
@@ -31,6 +33,18 @@ class ApiSimulada:
         if metodo == "DELETE":
             self.recursos.pop(ruta, None)
         return {}
+
+    def _job(self, accion, cuerpo):
+        base = "/api/2.2/jobs/list"
+        if accion == "create":
+            self._siguiente += 1
+            self.recursos[f"{base}/{self._siguiente}"] = {"job_id": self._siguiente, "settings": cuerpo}
+            return {"job_id": self._siguiente}
+        if accion == "reset":
+            self.recursos[f"{base}/{cuerpo['job_id']}"]["settings"] = cuerpo["new_settings"]
+        if accion == "delete":
+            self.recursos.pop(f"{base}/{cuerpo['job_id']}")
+        return {"run_id": 1} if accion == "run-now" else {}
 
     def _crear(self, ruta, cuerpo, consulta):
         self._siguiente += 1

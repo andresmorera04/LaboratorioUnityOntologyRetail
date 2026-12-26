@@ -30,7 +30,7 @@ Cada tarea principal corresponde a un issue de tipo Feature y a una rama `featur
     - _Requirements: 5.1, 5.2, 5.3, 5.6, 5.7_
   - [x] 7.2 Genie Agent y tablero certificado
     - _Requirements: 5.4, 5.5, 5.7_
-- [ ] 8. Jobs y restablecimiento (issue 8)
+- [x] 8. Jobs y restablecimiento (issue 8)
   - _Requirements: 6.1, 6.2, 6.3, 9.1_
 - [ ] 9. Evaluación (issue 9)
   - _Requirements: 7.1, 7.2, 7.3, 7.4_

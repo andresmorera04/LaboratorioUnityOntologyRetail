@@ -22,7 +22,8 @@ def guardar(df: DataFrame, nombre: str) -> None:
     df.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable(nombre)
 
 
-def _crear_control(spark: SparkSession, lab: Laboratorio) -> str:
+def crear_control(spark: SparkSession, lab: Laboratorio) -> str:
+    """Crea la tabla de control. Se llama al preparar, para que dos cargas simultáneas no intenten crearla a la vez."""
     control = lab.tabla("bronce", TABLA_CONTROL)
     spark.sql(f"CREATE TABLE IF NOT EXISTS {control} (tabla STRING, mes DATE, huella STRING) USING DELTA")
     return control
@@ -38,7 +39,7 @@ def cargar_por_mes(
     informar: Callable[[str], None] = print,
 ) -> None:
     """Carga los meses que falten. Repetir la llamada no duplica datos ni rehace lo terminado."""
-    control = _crear_control(spark, lab)
+    control = crear_control(spark, lab)
     destino = lab.tabla(capa, tabla)
     clave = f"{capa}.{tabla}"
     registros = spark.table(control).where(F.col("tabla") == clave).collect()

@@ -99,6 +99,16 @@ def etiquetar(api: Api, tipo: str, objeto: str, clave: str, valor: str | None = 
             api.pedir("PATCH", f"{ruta}/{tipo}/{objeto}/tags/{clave}", cuerpo, {"update_mask": "tag_value"})
 
 
+def quitar_etiqueta(api: Api, tipo: str, objeto: str, clave: str) -> None:
+    """Quita una etiqueta. No hace nada si el objeto no la tiene."""
+    ruta = RUTA_ASIGNACION_WS if tipo in ("dashboards", "geniespaces") else RUTA_ASIGNACION_UC
+    try:
+        api.pedir("DELETE", f"{ruta}/{tipo}/{objeto}/tags/{clave}")
+    except Exception as error:
+        if "NOT_FOUND" not in codigo_error(error) and "DOES_NOT_EXIST" not in codigo_error(error):
+            raise
+
+
 def _tipo_activo(activo: str) -> str:
     return "functions" if activo in FUNCIONES else "tables"
 
@@ -186,7 +196,7 @@ def _enlazar(api: Api, lab: Laboratorio, pagina: str, activo: str, metastore: st
 # --- Publicación ----------------------------------------------------------------------------------------------------
 
 
-def _intentar(resultado: Resultado, descripcion: str, accion):
+def intentar(resultado: Resultado, descripcion: str, accion):
     """Ejecuta un paso. Si falla, lo anota como pendiente con el motivo y sigue con los demás."""
     try:
         return accion()
@@ -201,7 +211,7 @@ def publicar(api: Api, lab: Laboratorio, metastore: str, raiz: Path = RAIZ) -> R
     resultado = Resultado()
     dominios = leer_dominios(raiz)
     principal = dominios[0]
-    existentes = _intentar(
+    existentes = intentar(
         resultado, "Consultar los dominios existentes",
         lambda: {d["tag_key"]: d for d in api.listar(RUTA_DOMINIOS, "domains")},
     ) or {}
@@ -210,7 +220,7 @@ def publicar(api: Api, lab: Laboratorio, metastore: str, raiz: Path = RAIZ) -> R
         if dominio is not principal and padre is None:
             resultado.pendientes.append(f"Crear el subdominio {dominio.nombre}. Motivo: falta {principal.nombre}")
             continue
-        creado = _intentar(
+        creado = intentar(
             resultado, f"Crear y publicar el dominio {dominio.nombre}",
             lambda d=dominio, p=padre: _asegurar_dominio(api, d, existentes, principal, p),
         )
@@ -218,7 +228,7 @@ def publicar(api: Api, lab: Laboratorio, metastore: str, raiz: Path = RAIZ) -> R
             continue
         resultado.dominios[dominio.clave] = creado
         for activo in dominio.activos:
-            _intentar(
+            intentar(
                 resultado, f"Añadir {activo} al dominio {dominio.nombre}",
                 lambda a=activo, c=creado: etiquetar(api, _tipo_activo(a), lab.tabla("semantica", a), c["tag_key"]),
             )
@@ -230,7 +240,7 @@ def publicar(api: Api, lab: Laboratorio, metastore: str, raiz: Path = RAIZ) -> R
             resultado.pendientes.append(f"Publicar la page {pagina.titulo}. Motivo: falta su dominio")
             continue
         if pagina.dominio not in paginas_por_dominio:
-            paginas_por_dominio[pagina.dominio] = _intentar(
+            paginas_por_dominio[pagina.dominio] = intentar(
                 resultado, f"Consultar las pages de {pagina.dominio}",
                 lambda d=dominio: {
                     p["display_name"]: p["name"]
@@ -238,7 +248,7 @@ def publicar(api: Api, lab: Laboratorio, metastore: str, raiz: Path = RAIZ) -> R
                     if p.get("domain") == d["name"]
                 },
             ) or {}
-        nombre = _intentar(
+        nombre = intentar(
             resultado, f"Publicar la page {pagina.titulo}",
             lambda p=pagina, d=dominio: _publicar_pagina(api, p, d, paginas_por_dominio[p.dominio]),
         )
@@ -247,7 +257,7 @@ def publicar(api: Api, lab: Laboratorio, metastore: str, raiz: Path = RAIZ) -> R
         resultado.paginas[pagina.titulo] = nombre
         for activo in pagina.activos:
             if activo not in FUNCIONES:
-                _intentar(
+                intentar(
                     resultado, f"Relacionar {activo} con la page {pagina.titulo}",
                     lambda n=nombre, a=activo: _enlazar(api, lab, n, a, metastore),
                 )
@@ -260,16 +270,16 @@ def certificar(api: Api, lab: Laboratorio, resultado: Resultado, tablero: str | 
 
     oficiales = [*semantica.metric_views(lab), *FUNCIONES]
     for activo in oficiales:
-        _intentar(
+        intentar(
             resultado, f"Certificar {activo}",
             lambda a=activo: etiquetar(api, _tipo_activo(a), lab.tabla("semantica", a), CERTIFICACION, "certified"),
         )
     for vista in heredado.vistas(lab):
-        _intentar(
+        intentar(
             resultado, f"Marcar como obsoleta la vista {vista}",
             lambda v=vista: etiquetar(api, "tables", lab.tabla("heredado", v), CERTIFICACION, "deprecated"),
         )
-    tablero_heredado = _intentar(
+    tablero_heredado = intentar(
         resultado, "Buscar el tablero heredado", lambda: tableros.buscar(api, tableros.NOMBRE_HEREDADO)
     )
     principal = resultado.dominios.get("raiz")
@@ -280,12 +290,12 @@ def certificar(api: Api, lab: Laboratorio, resultado: Resultado, tablero: str | 
     ):
         if not objeto:
             continue
-        _intentar(
+        intentar(
             resultado, f"Marcar {tipo}/{objeto} como {estado}",
             lambda t=tipo, o=objeto, e=estado: etiquetar(api, t, o, CERTIFICACION, e),
         )
         if estado == "certified" and principal:
-            _intentar(
+            intentar(
                 resultado, f"Añadir {tipo}/{objeto} al dominio principal",
                 lambda t=tipo, o=objeto: etiquetar(api, t, o, principal["tag_key"]),
             )
@@ -314,17 +324,17 @@ def retirar(api: Api, raiz: Path = RAIZ) -> list[str]:
     propias = {principal}
     for dominio in dominios[1:]:
         propias |= {f"{principal}/{dominio.nombre}", f"{principal} {dominio.nombre}"}
-    encontrados = _intentar(
+    encontrados = intentar(
         resultado, "Consultar los dominios",
         lambda: [d for d in api.listar(RUTA_DOMINIOS, "domains") if d["tag_key"] in propias],
     ) or []
     # Los subdominios se eliminan antes que el dominio principal.
     for dominio in sorted(encontrados, key=lambda d: d["tag_key"] == principal):
-        _intentar(
+        intentar(
             resultado, f"Eliminar el dominio {dominio['tag_key']}",
             lambda d=dominio: api.pedir("DELETE", f"/api/2.0/{d['name']}", consulta={"force": "true"}),
         )
-        _intentar(
+        intentar(
             resultado, f"Eliminar la etiqueta {dominio['tag_key']}",
             lambda d=dominio: api.pedir("DELETE", f"{RUTA_ETIQUETAS}/{d['tag_key'].replace('/', '%2F')}"),
         )

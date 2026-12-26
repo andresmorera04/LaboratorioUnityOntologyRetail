@@ -2,9 +2,11 @@
 
 from pyspark.sql import SparkSession
 
+from lab_retail.cargas import crear_control
 from lab_retail.configuracion import ESQUEMAS, PERFILES, VOLUMEN, Laboratorio
 
 CATALOGO = "lab_unity_ontology_retail"
+COMENTARIO_CATALOGO = "Laboratorio de Unity Ontology para retail"
 
 
 def iniciar(dbutils) -> Laboratorio:
@@ -19,7 +21,7 @@ def preparar(spark: SparkSession, lab: Laboratorio) -> None:
     catalogos = {fila[0] for fila in spark.sql("SHOW CATALOGS").collect()}
     if lab.catalogo not in catalogos:
         try:
-            spark.sql(f"CREATE CATALOG {lab.catalogo} COMMENT 'Laboratorio de Unity Ontology para retail'")
+            spark.sql(f"CREATE CATALOG {lab.catalogo} COMMENT '{COMENTARIO_CATALOGO}'")
         except Exception as error:
             raise RuntimeError(
                 f"No se pudo crear el catálogo '{lab.catalogo}'. Pida el permiso CREATE CATALOG o indique en el "
@@ -29,6 +31,7 @@ def preparar(spark: SparkSession, lab: Laboratorio) -> None:
         if esquema != "semantica":
             spark.sql(f"CREATE SCHEMA IF NOT EXISTS {lab.esquema(esquema)} COMMENT '{comentario}'")
     spark.sql(f"CREATE VOLUME IF NOT EXISTS {lab.tabla('bronce', VOLUMEN)}")
+    crear_control(spark, lab)
 
 
 def elegir_warehouse(w, identificador: str = "") -> str:
