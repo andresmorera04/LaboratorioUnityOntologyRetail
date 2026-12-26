@@ -18,7 +18,7 @@ TICKETS_POR_BLOQUE = 1_000
 ESTACIONALIDAD = (85, 85, 95, 95, 102, 96, 100, 95, 94, 100, 130, 160)
 PESO_DIA = (85, 85, 90, 95, 120, 140, 115)
 CRECIMIENTO_ANUAL = 0.06
-TICKET_PLANEADO_USD = 100
+TICKET_PLANEADO_USD = 250  # cercano al ticket promedio real, para un cumplimiento verosímil
 
 
 class RepartoDia(NamedTuple):
