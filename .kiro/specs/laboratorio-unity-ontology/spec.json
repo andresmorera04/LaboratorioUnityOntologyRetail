@@ -1,0 +1,14 @@
+{
+  "feature_name": "laboratorio-unity-ontology",
+  "created_at": "2026-12-26T00:15:00Z",
+  "updated_at": "2026-12-26T00:15:00Z",
+  "language": "es",
+  "phase": "tasks-generated",
+  "approvals": {
+    "requirements": { "generated": true, "approved": false },
+    "design": { "generated": true, "approved": false },
+    "tasks": { "generated": true, "approved": false }
+  },
+  "ready_for_implementation": true,
+  "notas": "Vía rápida: el responsable pidió el desarrollo de extremo a extremo. Las aprobaciones quedan en false hasta que una persona revise la especificación."
+}
