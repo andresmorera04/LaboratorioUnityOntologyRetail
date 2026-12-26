@@ -135,3 +135,18 @@ def test_las_consultas_oficiales_coinciden_con_la_referencia(spark, lab, vistas,
         parche.setattr(referencia, "PREGUNTAS", [p for p in PREGUNTAS if p.id in comparables])
         oficial = referencia.oficial(spark, lab)
     assert referencia.diferencias({p: verdad[p] for p in comparables}, oficial) == []
+
+
+@pytest.mark.parametrize(
+    ("apertura", "cierre", "esperado"),
+    [
+        ("2020-05-10", None, 2022),
+        ("2023-12-01", None, 2025),  # cumple justo 13 meses el 1 de enero de 2025
+        ("2023-12-02", None, 2026),  # le falta un día
+        ("2020-05-10", "2025-06-30", None),  # una tienda cerrada nunca es comparable
+    ],
+)
+def test_primer_anio_en_que_una_tienda_es_comparable(spark, apertura, cierre, esperado):
+    fin = f"DATE'{cierre}'" if cierre else "CAST(NULL AS DATE)"
+    tienda = f"SELECT DATE'{apertura}' AS fecha_apertura, {fin} AS fecha_cierre"
+    assert spark.sql(f"SELECT {s.ANIO_COMPARABLE} FROM ({tienda}) dim_tienda").first()[0] == esperado
