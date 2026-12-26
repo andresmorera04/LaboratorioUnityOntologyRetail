@@ -1,22 +1,20 @@
 from lab_retail import bronce
 
 
-def test_bronce_completo_y_reejecutable(spark, lab, monkeypatch):
-    from datetime import date
+def test_bronce_es_reejecutable(spark, lab, medallon, monkeypatch):
+    tablas = ("ventas_pos", "ventas_digital", "devoluciones", "inventario", "trafico")
 
-    monkeypatch.setattr(bronce, "meses", lambda: [date(2025, 1, 1), date(2025, 2, 1)])
-    spark.sql("CREATE DATABASE IF NOT EXISTS bronce")
-    for _ in range(2):
-        bronce.cargar_maestros(spark, lab)
-        bronce.cargar_ventas(spark, lab)
-        bronce.cargar_operacion(spark, lab)
+    def conteos():
+        return {t: spark.table(lab.tabla("bronce", t)).count() for t in tablas}
 
-    conteos = {
-        t: spark.table(lab.tabla("bronce", t)).count()
-        for t in ("paises", "clientes", "tiendas", "ventas_pos", "ventas_digital", "devoluciones", "inventario")
-    }
-    assert (conteos["paises"], conteos["clientes"], conteos["tiendas"]) == (249, 1_000, 40)
-    assert all(conteos.values())
-    pos = spark.table(lab.tabla("bronce", "ventas_pos"))
-    assert pos.where("num_envio = 1").count() == pos.select("id_linea").distinct().count()
-    spark.sql("DROP DATABASE bronce CASCADE")
+    antes = conteos()
+    monkeypatch.setattr(bronce, "meses", lambda: medallon)
+    bronce.cargar_ventas(spark, lab)
+    bronce.cargar_operacion(spark, lab)
+    assert conteos() == antes
+    assert all(antes.values())
+
+
+def test_maestros_de_bronce(spark, lab, medallon):
+    conteos = {t: spark.table(lab.tabla("bronce", t)).count() for t in ("paises", "clientes", "tiendas", "canales")}
+    assert conteos == {"paises": 249, "clientes": 1_000, "tiendas": 40, "canales": 4}

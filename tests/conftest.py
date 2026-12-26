@@ -1,5 +1,7 @@
 """Sesión de Spark con Delta compartida por las pruebas de cada proceso."""
 
+from datetime import date
+
 import pytest
 
 from lab_retail.configuracion import Laboratorio
@@ -31,3 +33,19 @@ def spark(tmp_path_factory):
 @pytest.fixture(scope="session")
 def lab():
     return Laboratorio("spark_catalog", "prueba")
+
+
+@pytest.fixture(scope="session")
+def medallon(spark, lab):
+    """Bronce, plata y oro de tres meses consecutivos. Devuelve los meses cargados."""
+    from lab_retail import bronce, oro, plata
+
+    periodo = [date(2025, 9, 1), date(2025, 10, 1), date(2025, 11, 1)]
+    with pytest.MonkeyPatch.context() as parche:
+        for modulo in (bronce, plata, oro):
+            parche.setattr(modulo, "meses", lambda: periodo)
+        for esquema in ("bronce", "plata", "oro"):
+            spark.sql(f"CREATE DATABASE IF NOT EXISTS {esquema}")
+        for parte in (bronce.cargar_maestros, bronce.cargar_ventas, bronce.cargar_operacion, plata.cargar, oro.cargar):
+            parte(spark, lab)
+    return periodo

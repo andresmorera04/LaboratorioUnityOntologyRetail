@@ -50,8 +50,9 @@ def cargar_por_mes(
     for mes in lista_meses:
         if mes in cargados:
             continue
+        df = constructor(mes)
         (
-            constructor(mes)
+            df.select(*[c for c in df.columns if c != "mes"], "mes")
             .write.format("delta")
             .mode("overwrite")
             .option("replaceWhere", f"mes = '{mes.isoformat()}'")
