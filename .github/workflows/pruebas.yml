@@ -28,5 +28,12 @@ jobs:
         run: pip install -e ".[pruebas]"
       - name: Revisar estilo
         run: ruff check .
+      - uses: actions/cache@v4
+        with:
+          path: ~/.ivy2.5.2
+          key: ivy-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
+      # Los procesos paralelos comparten la caché de Ivy y la corrompen si todos descargan a la vez.
+      - name: Descargar las librerías de Delta con un solo proceso
+        run: pytest tests/funcionales/test_cargas.py -k interrumpida
       - name: Ejecutar la suite de pruebas
         run: pytest -n 4
