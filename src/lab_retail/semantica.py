@@ -290,8 +290,15 @@ def metric_views(lab: Laboratorio) -> dict[str, dict]:
     }
 
 
+class _SinReferencias(yaml.SafeDumper):
+    """Escribe completo cada valor repetido. Databricks no admite las anclas de YAML."""
+
+    def ignore_aliases(self, data):
+        return True
+
+
 def a_yaml(definicion: dict) -> str:
-    return yaml.safe_dump(definicion, allow_unicode=True, sort_keys=False, width=10_000)
+    return yaml.dump(definicion, Dumper=_SinReferencias, allow_unicode=True, sort_keys=False, width=10_000)
 
 
 def sentencias_metric_views(lab: Laboratorio) -> list[str]:
