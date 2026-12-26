@@ -25,10 +25,10 @@ Cada tarea principal corresponde a un issue de tipo Feature y a una rama `featur
     - _Requirements: 4.1, 4.2, 4.3, 4.4_
   - [x] 6.2 Comentarios y llaves
     - _Requirements: 4.5_
-- [ ] 7. Unity Ontology (issue 7)
-  - [ ] 7.1 Dominios, pages y certificación
+- [x] 7. Unity Ontology (issue 7)
+  - [x] 7.1 Dominios, pages y certificación
     - _Requirements: 5.1, 5.2, 5.3, 5.6, 5.7_
-  - [ ] 7.2 Genie Agent y tablero certificado
+  - [x] 7.2 Genie Agent y tablero certificado
     - _Requirements: 5.4, 5.5, 5.7_
 - [ ] 8. Jobs y restablecimiento (issue 8)
   - _Requirements: 6.1, 6.2, 6.3, 9.1_

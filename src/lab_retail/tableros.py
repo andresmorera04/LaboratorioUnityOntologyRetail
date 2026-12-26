@@ -107,6 +107,51 @@ def heredado(lab: Laboratorio) -> dict:
     )
 
 
+def oficial(lab: Laboratorio) -> dict:
+    """Tablero certificado. Todas las cifras salen de las metric views."""
+    ventas, inventario, desempeno = (
+        lab.tabla("semantica", v) for v in ("mv_ventas", "mv_inventario", "mv_desempeno_tienda")
+    )
+    resumen = f"""SELECT MEASURE(ventas_netas) AS ventas_netas, MEASURE(margen_bruto_pct) AS margen_bruto_pct,
+  MEASURE(ticket_promedio) AS ticket_promedio, MEASURE(participacion_digital) AS participacion_digital
+FROM {ventas} WHERE anio = 2025"""
+    mensual = f"SELECT mes, MEASURE(ventas_netas) AS ventas_netas\nFROM {ventas}\nGROUP BY mes ORDER BY mes"
+    paises = f"""SELECT pais, MEASURE(ventas_netas) AS ventas_netas
+FROM {ventas} WHERE anio = 2025 GROUP BY pais ORDER BY ventas_netas DESC"""
+    cierre = f"SELECT mes, MEASURE(inventario_cierre_usd) AS inventario\nFROM {inventario}\nGROUP BY mes ORDER BY mes"
+    categorias = f"""SELECT categoria, ROUND(MEASURE(rotacion_inventario), 2) AS rotacion,
+  ROUND(MEASURE(gmroi), 2) AS gmroi
+FROM {desempeno} WHERE anio = 2025 AND categoria IS NOT NULL
+GROUP BY categoria ORDER BY gmroi DESC"""
+    return tablero(
+        "Desempeño retail",
+        [
+            conjunto("resumen", "Resumen de 2025", resumen),
+            conjunto("mensual", "Ventas netas por mes", mensual),
+            conjunto("paises", "Ventas netas por país", paises),
+            conjunto("inventario", "Inventario al cierre", cierre),
+            conjunto("categorias", "Productividad del inventario", categorias),
+        ],
+        [
+            texto("titulo", ["# Desempeño retail", "Importes en USD, sin impuesto y netos de devoluciones."],
+                  (0, 0, 12, 2)),
+            contador("ventas-netas", "Ventas netas 2025", "resumen", "ventas_netas", "usd", (0, 2, 3, 3)),
+            contador("margen", "Margen bruto 2025", "resumen", "margen_bruto_pct", "porcentaje", (3, 2, 3, 3)),
+            contador("ticket", "Ticket promedio 2025", "resumen", "ticket_promedio", "usd", (6, 2, 3, 3)),
+            contador("digital", "Participación digital 2025", "resumen", "participacion_digital", "porcentaje",
+                     (9, 2, 3, 3)),
+            grafico("line", "ventas-mes", "Ventas netas por mes", "mensual", ("mes", "Mes", "temporal"),
+                    ("ventas_netas", "Ventas netas", "usd"), (0, 5, 6, 6)),
+            grafico("bar", "ventas-pais", "Ventas netas por país en 2025", "paises", ("pais", "País", "categorical"),
+                    ("ventas_netas", "Ventas netas", "usd"), (6, 5, 6, 6)),
+            grafico("line", "inventario-mes", "Inventario al cierre de cada mes", "inventario",
+                    ("mes", "Mes", "temporal"), ("inventario", "Inventario a costo", "usd"), (0, 11, 6, 6)),
+            tabla("categorias", "Rotación y GMROI por categoría en 2025", "categorias",
+                  {"categoria": "Categoría", "rotacion": "Rotación", "gmroi": "GMROI"}, (6, 11, 6, 6)),
+        ],
+    )
+
+
 def buscar(api: Api, nombre: str) -> str | None:
     """Identificador del tablero activo con ese nombre."""
     for existente in api.listar(RUTA, "dashboards", {"page_size": 100}):

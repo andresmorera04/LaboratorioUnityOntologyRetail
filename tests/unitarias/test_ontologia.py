@@ -1,0 +1,90 @@
+import pytest
+from api_simulada import ApiSimulada, ErrorSimulado
+
+from lab_retail import ontologia as o
+from lab_retail import semantica as s
+
+
+def test_contenido_de_dominios_y_pages(lab):
+    dominios = o.leer_dominios()
+    paginas = o.leer_paginas(lab)
+    claves = {d.clave for d in dominios}
+    activos = set(s.metric_views(lab)) | set(o.FUNCIONES)
+    assert len(dominios) == 5 and len(paginas) == 18
+    assert len({p.titulo for p in paginas}) == len(paginas)
+    for d in dominios:
+        assert len(d.subtitulo) <= 280 and len(d.descripcion) <= 4096 and set(d.activos) <= activos
+    for p in paginas:
+        assert p.dominio in claves and p.sinonimos and p.activos and set(p.activos) <= activos
+        assert len(p.titulo) <= 200 and "{catalogo}" not in p.cuerpo and "## Definición" in p.cuerpo
+
+
+def test_un_sinonimo_no_apunta_a_dos_pages(lab):
+    sinonimos = [x.lower() for p in o.leer_paginas(lab) for x in {*p.sinonimos, p.titulo}]
+    assert len(sinonimos) == len(set(sinonimos))
+
+
+def test_las_pages_solo_citan_medidas_que_existen(lab):
+    import re
+
+    nombres = {c["name"] for v in s.metric_views(lab).values() for c in v["fields"] + v["measures"]}
+    for p in o.leer_paginas(lab):
+        for medida in re.findall(r"MEASURE\((\w+)\)", p.cuerpo):
+            assert medida in nombres
+
+
+def test_publica_y_no_duplica_al_repetir(lab):
+    api = ApiSimulada()
+    primero = o.publicar(api, lab, "metastore")
+    segundo = o.publicar(api, lab, "metastore")
+    assert not primero.pendientes and not segundo.pendientes
+    assert len(primero.dominios) == 5 and len(primero.paginas) == 18
+    assert segundo.paginas == primero.paginas
+    assert api.cuantas("POST", "/domains$") == 5
+    assert api.cuantas("POST", "/pages$") == 18
+
+
+def test_usa_la_forma_plana_si_la_etiqueta_no_admite_barra(lab):
+    api = ApiSimulada({r"tag-policies .*Retail/": ErrorSimulado("INVALID_PARAMETER_VALUE")})
+    resultado = o.publicar(api, lab, "metastore")
+    assert not resultado.pendientes
+    assert resultado.dominios["ventas"]["tag_key"] == "Andina Retail Ventas"
+    assert resultado.dominios["ventas"]["parent_domain_id"] == resultado.dominios["raiz"]["domain_id"]
+
+
+def test_sin_api_de_dominios_entrega_los_pasos_pendientes(lab):
+    api = ApiSimulada({"/api/2.0/domains": ErrorSimulado("PERMISSION_DENIED", "sin permiso")})
+    resultado = o.publicar(api, lab, "metastore")
+    assert not resultado.paginas
+    texto = "\n".join(resultado.pendientes)
+    assert "PERMISSION_DENIED" in texto and "Ventas netas" in texto
+    documento = o.documento_para_importar(lab)
+    assert all(p.titulo in documento for p in o.leer_paginas(lab))
+
+
+def test_certifica_lo_oficial_y_marca_lo_heredado(lab):
+    api = ApiSimulada()
+    resultado = o.publicar(api, lab, "metastore")
+    o.certificar(api, lab, resultado, "tablero", "agente")
+    estados = {
+        c.get("entity_name", c.get("entity_id")): c["tag_value"]
+        for m, _, c in api.llamadas if m == "POST" and c.get("tag_key") == o.CERTIFICACION
+    }
+    assert estados[lab.tabla("semantica", "mv_ventas")] == "certified"
+    assert estados[lab.tabla("heredado", "ventas_comercial")] == "deprecated"
+    assert estados["tablero"] == estados["agente"] == "certified"
+
+
+def test_retirar_solo_elimina_los_dominios_del_laboratorio(lab):
+    api = ApiSimulada()
+    ajeno = api.pedir("POST", o.RUTA_DOMINIOS, {"tag_key": "Finanzas"})
+    o.publicar(api, lab, "metastore")
+    assert o.retirar(api) == []
+    restantes = [d["tag_key"] for d in api.listar(o.RUTA_DOMINIOS, "domains")]
+    assert restantes == [ajeno["tag_key"]]
+
+
+def test_un_error_inesperado_de_etiqueta_no_se_oculta():
+    api = ApiSimulada({"tag-policies": ErrorSimulado("INTERNAL_ERROR")})
+    with pytest.raises(ErrorSimulado):
+        o.crear_etiqueta(api, "x", "y")
