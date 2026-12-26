@@ -1,0 +1,35 @@
+name: Sincronizar GitHub Project
+
+# Refleja en el tablero el estado de los issues. Requiere el secreto PROYECTO_TOKEN
+# (token clásico con el permiso "project"). Sin el secreto termina sin hacer cambios.
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+    types: [opened, reopened, synchronize, closed]
+  issues:
+    types: [opened, labeled, unlabeled, closed, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: sincronizar-proyecto
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sincronizar estados
+        env:
+          PROYECTO_TOKEN: ${{ secrets.PROYECTO_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PROYECTO_PROPIETARIO: andresmorera04
+          PROYECTO_NUMERO: "6"
+        run: python scripts/sincronizar_proyecto.py
