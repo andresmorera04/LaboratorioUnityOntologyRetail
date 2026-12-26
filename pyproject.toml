@@ -25,7 +25,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "scripts", "tests"]
-addopts = "-q --import-mode=importlib"
+addopts = "-q --import-mode=importlib --dist loadgroup"
 
 [tool.ruff]
 line-length = 120

@@ -18,7 +18,7 @@ Cada tarea principal corresponde a un issue de tipo Feature y a una rama `featur
     - _Requirements: 2.3, 2.4_
   - [x] 4.3 Controles de calidad
     - _Requirements: 2.5_
-- [ ] 5. Escenario antes (issue 5)
+- [x] 5. Escenario antes (issue 5)
   - _Requirements: 3.1, 3.2, 3.3, 3.4_
 - [ ] 6. Capa semántica (issue 6)
   - [ ] 6.1 Metric views y funciones
