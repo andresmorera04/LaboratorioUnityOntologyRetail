@@ -124,3 +124,14 @@ def test_las_consultas_oficiales_son_validas(spark, lab, vistas):
     consultas += ["".join(c["queryLines"]) for c in tableros.oficial(lab)["datasets"]]
     for consulta in consultas:
         assert spark.sql(consulta).columns
+
+
+def test_las_consultas_oficiales_coinciden_con_la_referencia(spark, lab, vistas, verdad):
+    """Las preguntas cuyo periodo cubren los datos de prueba dan el mismo valor por los dos caminos."""
+    for sentencia in s.sentencias_funciones(lab):
+        spark.sql(sentencia)
+    comparables = ["P01", "P02", "P05", "P06", "P07", "P10", "P11", "P13", "P14", "P15", "P16"]
+    with pytest.MonkeyPatch.context() as parche:
+        parche.setattr(referencia, "PREGUNTAS", [p for p in PREGUNTAS if p.id in comparables])
+        oficial = referencia.oficial(spark, lab)
+    assert referencia.diferencias({p: verdad[p] for p in comparables}, oficial) == []

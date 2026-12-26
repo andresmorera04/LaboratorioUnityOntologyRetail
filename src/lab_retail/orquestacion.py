@@ -43,6 +43,7 @@ def definiciones(lab: Laboratorio, carpeta: str, warehouse: str = "") -> dict[st
             tarea("capa_semantica", "05_capa_semantica"),
             tarea("agente_y_tablero", "06_agente_y_tablero", ("capa_semantica",)),
             tarea("ontologia", "07_ontologia", ("agente_y_tablero",)),
+            tarea("validar", "08_validar_despues", ("capa_semantica",)),
         ],
     }
     parametros = {"catalogo": lab.catalogo, "perfil": lab.nombre_perfil, "warehouse_id": warehouse}
