@@ -45,6 +45,7 @@ def medida(spark, vista, nombre, filtro="TRUE"):
         ("P08", "mv_ventas", "clientes_con_compra", "fecha > '2024-11-30' AND fecha <= '2025-11-30'", 1),
         ("P09", "mv_inventario", "inventario_cierre_usd", "mes = '2025-11-01'", 1),
         ("P10", "mv_desempeno_tienda", "rotacion_inventario", "anio = 2025", 1),
+        ("P12", "mv_inventario", "tasa_quiebre", "mes = '2025-11-01'", 100),
         ("P13", "mv_desempeno_tienda", "tasa_conversion", "anio = 2025", 100),
         ("P14", "mv_desempeno_tienda", "ventas_por_m2", "anio = 2025", 1),
         ("P15", "mv_desempeno_tienda", "cumplimiento_presupuesto", "anio = 2025", 100),
