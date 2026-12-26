@@ -1,0 +1,101 @@
+# Guía técnica: desplegar y operar el laboratorio
+
+Esta guía es para la persona que prepara el laboratorio. Las preguntas a Genie One están en la [guía de negocio](guia_negocio.md).
+
+## Requisitos
+
+| Requisito | Free Edition | Azure o AWS |
+|---|---|---|
+| Unity Catalog y cómputo serverless | Incluidos | Deben estar activos en el workspace |
+| SQL warehouse | Uno de tamaño 2X-Small, ya creado | Cualquiera donde tenga `CAN USE` |
+| Crear un catálogo | Permitido | Permiso `CREATE CATALOG`, o un catálogo existente donde pueda crear esquemas |
+| Publicar dominios y pages | Por confirmar en su cuenta | Permiso `MANAGE DISCOVER` |
+| Genie One | Por confirmar en su cuenta | [Habilitado por el administrador](https://docs.databricks.com/aws/en/genie-one/enable-genie-one) |
+
+No hay que instalar librerías ni descargar datos: el código genera todo dentro del workspace.
+
+## 1. Traer el repositorio al workspace
+
+1. En **Workspace**, abra su carpeta personal.
+2. Elija **Create** y después **Git folder**.
+3. Pegue `https://github.com/andresmorera04/LaboratorioUnityOntologyRetail` y elija la rama `develop`.
+
+## 2. Elegir el volumen de datos
+
+| Perfil | Líneas de venta | Inventario | Clientes | Uso recomendado |
+|---|---|---|---|---|
+| `completo` | 60 millones | 41 millones | 300.000 | Demostración final |
+| `medio` | 12 millones | Proporcional | 100.000 | Ensayo |
+| `demo` | 1,2 millones | Proporcional | 20.000 | Comprobar permisos en pocos minutos |
+
+Todos los perfiles cubren 35 meses, de enero de 2024 a noviembre de 2026. **Empiece por `demo`** para comprobar los permisos. Al cambiar de perfil, las tablas se reemplazan por completo.
+
+Free Edition tiene una [cuota diaria de cómputo](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations). Si se agota durante el perfil `completo`, vuelva a ejecutar el mismo job al día siguiente: la carga continúa en el primer mes pendiente.
+
+## 3. Ejecutar el escenario antes
+
+1. Abra `notebooks/ejecutar_laboratorio`.
+2. Conecte el notebook a **Serverless** y ejecute la primera celda de código para ver los parámetros.
+3. Elija el perfil y, en **Acción**, `ejecutar el escenario antes`.
+4. Ejecute todo. El notebook crea los dos jobs, inicia el primero y muestra su enlace.
+
+| Tarea | Qué hace |
+|---|---|
+| `preparar` | Crea catálogo, esquemas y volumen, y comprueba si las API de dominios y pages responden |
+| `bronce_maestros`, `bronce_ventas`, `bronce_operacion` | Generan los datos de origen |
+| `plata` | Quita duplicados y normaliza |
+| `oro` | Publica dimensiones y hechos, y ejecuta los controles de calidad |
+| `escenario_antes` | Crea las vistas heredadas y su tablero |
+
+Revise en la salida de `preparar` si las API están disponibles. Ejecute también `09_evaluar` una vez: crea `respuestas.csv` en el volumen `bronce.archivos`. Descárguelo y entréguelo a la persona de negocio.
+
+**No ejecute todavía el segundo job.** Genie One aprende de lo que encuentra en el workspace, y crear las definiciones oficiales alteraría el antes.
+
+## 4. Ejecutar el escenario después
+
+Cuando la primera ronda esté anotada, repita el paso 3 con la acción `ejecutar el escenario después`.
+
+| Tarea | Qué hace |
+|---|---|
+| `capa_semantica` | Crea tres metric views y dos funciones, y documenta oro |
+| `agente_y_tablero` | Crea el Genie Agent y el tablero oficial |
+| `ontologia` | Publica cinco dominios y 18 pages, y certifica los activos |
+| `validar` | Compara las metric views con un cálculo independiente |
+
+Abra la salida de `ontologia`. Si la API rechazó algún paso, encontrará la lista de pendientes y un archivo para importar las pages desde la interfaz.
+
+## 5. Evaluar
+
+1. Suba el archivo completado al volumen `bronce.archivos`, con el nombre `respuestas.csv`.
+2. Ejecute `09_evaluar`.
+
+## 6. Restablecer
+
+Use `99_restablecer`. Puede retirar solo el escenario después o todo el laboratorio. Pide escribir el nombre del catálogo para confirmar, y no se puede deshacer.
+
+Lo que Genie One aprendió de consultas anteriores [no se edita directamente](https://docs.databricks.com/aws/en/unity-ontology/). Para un antes completamente limpio, use un workspace nuevo.
+
+## Límites conocidos
+
+- El repositorio contiene las reglas de negocio en `ontologia/` y en `docs/`. Si el workspace indexa archivos para Genie One, el antes podría verse influido. Compruébelo en las citas. En Azure o AWS, haga las preguntas con un usuario sin acceso a la carpeta del repositorio.
+- Los jobs usan los notebooks de la carpeta del workspace. Tras actualizarla con **Pull**, no hace falta volver a crearlos. Si mueve la carpeta, ejecute otra vez `ejecutar_laboratorio`.
+- La documentación nombra los subdominios como `Padre/Hijo`, pero las etiquetas gobernadas no admiten la barra. El código prueba ambas formas.
+
+## Desarrollo y pruebas
+
+```bash
+pip install -e ".[pruebas]"
+ruff check .
+pytest -n 4
+```
+
+Requiere Java 17 o 21. Las pruebas usan Spark y Delta en local.
+
+| Carpeta | Qué comprueba |
+|---|---|
+| `tests/unitarias` | Reglas y definiciones, con una API simulada |
+| `tests/funcionales` | Generación y carga de datos |
+| `tests/integrales` | El medallón completo y las metric views frente a la referencia |
+| `tests/aceptacion` | Los criterios de aceptación de la especificación, citados por número |
+
+El tablero de GitHub se actualiza con `.github/workflows/sincronizar-proyecto.yml`, que necesita el secreto `PROYECTO_TOKEN`.

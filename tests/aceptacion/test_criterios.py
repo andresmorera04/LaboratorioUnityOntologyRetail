@@ -44,11 +44,12 @@ def test_ventas_del_perfil_completo():
 
 
 @pytest.mark.criterio("1.2")
-def test_inventario_del_perfil_completo():
-    sabados = sum(1 for d in g.reparto_diario(COMPLETO) if d.fecha.weekday() == 5)
-    # Entre el 80 % y el 100 % de las tiendas está abierto en cada corte.
-    assert sabados * COMPLETO.tiendas * COMPLETO.surtido * 0.8 >= 35_000_000
-    assert sabados * COMPLETO.tiendas * COMPLETO.surtido <= 50_000_000
+def test_inventario_del_perfil_completo(spark):
+    """Un registro por corte, tienda abierta y producto del surtido."""
+    sabados = [d.fecha for d in g.reparto_diario(COMPLETO) if d.fecha.weekday() == 5]
+    tiendas = g.tiendas(spark, COMPLETO).select("fecha_apertura", "fecha_cierre").collect()
+    abiertas = sum(t[0] <= s and (t[1] is None or t[1] >= s) for s in sabados for t in tiendas)
+    assert 40_000_000 <= abiertas * COMPLETO.surtido <= 50_000_000
 
 
 @pytest.mark.criterio("1.3")

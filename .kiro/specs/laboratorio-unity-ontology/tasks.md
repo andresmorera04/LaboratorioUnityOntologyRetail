@@ -34,7 +34,7 @@ Cada tarea principal corresponde a un issue de tipo Feature y a una rama `featur
   - _Requirements: 6.1, 6.2, 6.3, 9.1_
 - [x] 9. Evaluación (issue 9)
   - _Requirements: 7.1, 7.2, 7.3, 7.4_
-- [ ] 10. Guía de negocio y documentación (issue 10)
+- [x] 10. Guía de negocio y documentación (issue 10)
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 9.3_
 
 ## Notas de implementación
