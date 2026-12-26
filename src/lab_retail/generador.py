@@ -204,7 +204,7 @@ def _abierta(fecha: Column) -> Column:
     return (fecha >= F.col("fecha_apertura")) & (F.col("fecha_cierre").isNull() | (fecha <= F.col("fecha_cierre")))
 
 
-def lineas_venta(spark: SparkSession, perfil: Perfil, mes: date, particiones: int = 32) -> DataFrame:
+def lineas_venta(spark: SparkSession, perfil: Perfil, mes: date, particiones: int | None = None) -> DataFrame:
     """Líneas de venta de un mes, con importes en moneda local e impuesto incluido."""
     bloques = [
         (r.fecha, r.primero + salto, min(TICKETS_POR_BLOQUE, r.tickets - salto))
@@ -223,7 +223,7 @@ def lineas_venta(spark: SparkSession, perfil: Perfil, mes: date, particiones: in
     cliente_frecuente = F.least(*[azar(perfil.clientes, f"cliente{i}", ticket) for i in range(3)]) + 1
     encabezado = (
         spark.createDataFrame(bloques, "fecha date, primero long, cantidad_tickets int")
-        .repartition(particiones)
+        .repartition(particiones or perfil.particiones)
         .select("fecha", F.explode(F.expr("sequence(primero, primero + cantidad_tickets - 1)")).alias("id_ticket"))
         .withColumn("id_candidata", azar(perfil.tiendas, "tienda", ticket) + 1)
         .join(F.broadcast(apertura), "id_candidata")
@@ -350,14 +350,14 @@ def devoluciones(ventas: DataFrame) -> DataFrame:
     )
 
 
-def inventario(spark: SparkSession, perfil: Perfil, mes: date, particiones: int = 32) -> DataFrame:
+def inventario(spark: SparkSession, perfil: Perfil, mes: date, particiones: int | None = None) -> DataFrame:
     """Corte de existencias de cada sábado, por tienda y producto del surtido."""
     fin = siguiente_mes(mes) - timedelta(days=1)
     sabados = [(dia,) for dia in rango(mes, fin) if dia.weekday() == 5]
     llaves = (F.col("fecha_corte"), F.col("id_tienda"), F.col("id_producto"))
     dim_tienda = tiendas(spark, perfil).select("id_tienda", "fecha_apertura", "fecha_cierre")
     return (
-        spark.range(0, perfil.tiendas * perfil.surtido, 1, particiones)
+        spark.range(0, perfil.tiendas * perfil.surtido, 1, particiones or perfil.particiones)
         .select(
             (F.floor(F.col("id") / perfil.surtido) + 1).cast("int").alias("id_tienda"),
             (F.col("id") % perfil.surtido).cast("int").alias("renglon"),

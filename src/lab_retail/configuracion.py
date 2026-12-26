@@ -18,7 +18,7 @@ VOLUMEN = "archivos"
 
 @dataclass(frozen=True)
 class Perfil:
-    """Tamaño de los datos. Cada ticket tiene tres líneas en promedio."""
+    """Tamaño de los datos. Cada ticket tiene tres líneas en promedio. `particiones` reparte el trabajo de cada mes."""
 
     nombre: str
     tickets: int
@@ -26,15 +26,16 @@ class Perfil:
     surtido: int
     productos: int
     clientes: int
+    particiones: int
 
 
 PERFILES = {
     p.nombre: p
     for p in (
-        Perfil("completo", 20_000_000, 1_200, 250, 20_000, 300_000),
-        Perfil("medio", 4_000_000, 400, 150, 10_000, 100_000),
-        Perfil("demo", 400_000, 100, 80, 2_000, 20_000),
-        Perfil("prueba", 12_000, 40, 10, 200, 1_000),
+        Perfil("completo", 20_000_000, 1_200, 250, 20_000, 300_000, 16),
+        Perfil("medio", 4_000_000, 400, 150, 10_000, 100_000, 8),
+        Perfil("demo", 400_000, 100, 80, 2_000, 20_000, 4),
+        Perfil("prueba", 12_000, 40, 10, 200, 1_000, 2),
     )
 }
 

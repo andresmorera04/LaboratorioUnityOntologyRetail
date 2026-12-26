@@ -7,6 +7,13 @@ import pytest
 from lab_retail.configuracion import Laboratorio
 
 
+def pytest_collection_modifyitems(items):
+    """Las pruebas que comparten el medallón van al mismo proceso, para construirlo una sola vez."""
+    for item in items:
+        if "medallon" in item.fixturenames:
+            item.add_marker(pytest.mark.xdist_group("medallon"))
+
+
 @pytest.fixture(scope="session")
 def spark(tmp_path_factory):
     from delta import configure_spark_with_delta_pip
