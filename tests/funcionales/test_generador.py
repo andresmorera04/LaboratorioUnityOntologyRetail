@@ -65,7 +65,8 @@ def test_las_devoluciones_son_posteriores_a_la_venta(lineas):
     devueltas = g.devoluciones(lineas).join(
         lineas.select(F.col("id_linea").alias("id_linea_original"), "fecha_hora"), "id_linea_original"
     )
-    assert devueltas.count() > 0
+    vendidas = lineas.where("cod_est = 'C' AND cod_mov = 'V'").count()
+    assert 0.02 < devueltas.count() / vendidas < 0.065  # la tasa simulada es de 4 %
     assert devueltas.where("fecha_devolucion <= to_date(fecha_hora)").count() == 0
 
 
