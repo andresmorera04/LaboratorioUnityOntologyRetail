@@ -25,7 +25,8 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "scripts", "tests"]
-addopts = "-q --import-mode=importlib --dist loadgroup"
+addopts = "-q --import-mode=importlib --dist loadgroup --strict-markers"
+markers = ["criterio(numeros): criterios de aceptación de requirements.md que cubre la prueba"]
 
 [tool.ruff]
 line-length = 120

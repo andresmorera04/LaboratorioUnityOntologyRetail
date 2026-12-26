@@ -4,12 +4,14 @@ No usa las metric views ni sus expresiones: repite las reglas de negocio por otr
 Debe ejecutarse después de registrar las respuestas del escenario antes, porque Genie One aprende de las consultas.
 """
 
+import math
 from datetime import date
 
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
 from lab_retail.configuracion import FECHA_FIN, Laboratorio
+from lab_retail.preguntas import PREGUNTAS
 
 ANIO = 2025
 TRIMESTRE_FISCAL_2 = (date(2025, 5, 4), date(2025, 8, 2))
@@ -118,3 +120,26 @@ def calcular(spark: SparkSession, lab: Laboratorio, anio: int = ANIO) -> dict[st
     verdad["P06"] = {f["nombre_pais"]: float(f["neto"]) for f in paises}
     verdad["P11"] = {f["categoria"]: dividir(f["margen"], promedio_categoria[f["categoria"]]) for f in margen_categoria}
     return dict(sorted(verdad.items()))
+
+
+def oficial(spark: SparkSession, lab: Laboratorio) -> dict[str, dict[str, float]]:
+    """Valor de cada pregunta según la capa semántica, en las mismas unidades que `calcular`."""
+    valores = {}
+    for pregunta in PREGUNTAS:
+        factor = 100 if pregunta.unidad == "%" else 1
+        filas = spark.sql(pregunta.consulta(lab)).collect()
+        if len(filas[0]) == 1:
+            valores[pregunta.id] = {CLAVE_UNICA: float(filas[0][0]) * factor}
+        else:
+            valores[pregunta.id] = {fila[0]: float(fila[1]) * factor for fila in filas}
+    return valores
+
+
+def diferencias(una: dict, otra: dict, tolerancia: float = 1e-6) -> list[str]:
+    """Preguntas en que dos cálculos no coinciden."""
+    return [
+        f"{p}: {una[p]} frente a {otra.get(p)}"
+        for p in una
+        if una[p].keys() != otra.get(p, {}).keys()
+        or any(not math.isclose(v, otra[p][k], rel_tol=tolerancia) for k, v in una[p].items())
+    ]
