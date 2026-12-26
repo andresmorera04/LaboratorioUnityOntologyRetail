@@ -20,10 +20,10 @@ Cada tarea principal corresponde a un issue de tipo Feature y a una rama `featur
     - _Requirements: 2.5_
 - [x] 5. Escenario antes (issue 5)
   - _Requirements: 3.1, 3.2, 3.3, 3.4_
-- [ ] 6. Capa semántica (issue 6)
-  - [ ] 6.1 Metric views y funciones
+- [x] 6. Capa semántica (issue 6)
+  - [x] 6.1 Metric views y funciones
     - _Requirements: 4.1, 4.2, 4.3, 4.4_
-  - [ ] 6.2 Comentarios y llaves
+  - [x] 6.2 Comentarios y llaves
     - _Requirements: 4.5_
 - [ ] 7. Unity Ontology (issue 7)
   - [ ] 7.1 Dominios, pages y certificación
