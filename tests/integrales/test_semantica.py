@@ -151,3 +151,9 @@ def test_primer_anio_en_que_una_tienda_es_comparable(spark, apertura, cierre, es
     fin = f"DATE'{cierre}'" if cierre else "CAST(NULL AS DATE)"
     tienda = f"SELECT DATE'{apertura}' AS fecha_apertura, {fin} AS fecha_cierre"
     assert spark.sql(f"SELECT {s.ANIO_COMPARABLE} FROM ({tienda}) dim_tienda").first()[0] == esperado
+
+
+def test_un_periodo_sin_datos_no_provoca_un_error(spark, lab, vistas):
+    for nombre, definicion in s.metric_views(lab).items():
+        medidas = ", ".join(f"MEASURE({m['name']})" for m in definicion["measures"])
+        assert spark.sql(f"SELECT {medidas} FROM {vistas[nombre]} WHERE fecha = '1999-01-01'").first()
