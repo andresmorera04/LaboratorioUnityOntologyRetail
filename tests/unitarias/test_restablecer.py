@@ -55,7 +55,6 @@ def test_retirar_el_despues_conserva_datos_jobs_y_tablero_heredado(lab, api, com
     assert tableros.buscar(api, tableros.NOMBRE_HEREDADO) and orquestacion.buscar(api, orquestacion.ANTES)
     assert not tableros.buscar(api, tableros.NOMBRE_OFICIAL) and not agente.buscar(api)
     assert not api.listar(ontologia.RUTA_DOMINIOS, "domains")
-    assert api.cuantas("DELETE", r"dim_cliente/tags/")
 
 
 def test_retirar_todo_elimina_esquemas_jobs_y_catalogo(lab, api, comentarios):
@@ -77,6 +76,11 @@ def test_conserva_el_catalogo_si_tiene_otros_esquemas(lab, api, comentarios):
     spark = SparkSimulado(comentarios, ("default", "otro_proyecto"))
     assert "otro_proyecto" in restablecer.retirar_todo(spark, api, lab)[0]
     assert not [s for s in spark.eliminados() if "CATALOG" in s]
+
+
+def test_las_tablas_no_conservan_etiquetas_de_dominio(lab, api, comentarios):
+    assert restablecer.retirar_despues(SparkSimulado(comentarios), api, lab) == []
+    assert api.cuantas("DELETE", r"dim_cliente/tags/Andina Retail") == 2
 
 
 def test_un_esquema_que_no_existe_no_es_un_error(lab, api, comentarios):
