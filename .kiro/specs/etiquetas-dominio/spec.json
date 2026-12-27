@@ -1,23 +1,23 @@
 {
   "feature_name": "etiquetas-dominio",
   "created_at": "2026-12-27T09:09:08Z",
-  "updated_at": "2026-12-27T09:09:08Z",
+  "updated_at": "2026-12-27T23:27:24Z",
   "language": "es",
   "phase": "tasks-generated",
   "approvals": {
     "requirements": {
       "generated": true,
-      "approved": false
+      "approved": true
     },
     "design": {
       "generated": true,
-      "approved": false
+      "approved": true
     },
     "tasks": {
       "generated": true,
-      "approved": false
+      "approved": true
     }
   },
-  "ready_for_implementation": false,
-  "notas": "La implementación se prepara a la vez que la especificación, a petición del responsable. No se integra en develop hasta que apruebe las tres fases en el pull request."
+  "ready_for_implementation": true,
+  "notas": "El responsable aprobó el pull request 27, que incluye las tres fases, el 27 de diciembre de 2026, después de preparada la implementación. Falta que confirme qué dominios lleva cada activo antes de aplicar las etiquetas en el workspace."
 }
