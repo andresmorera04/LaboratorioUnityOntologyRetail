@@ -89,6 +89,7 @@ El laboratorio demuestra a personas de negocio de una empresa de retail multinac
 2. The guía shall explicar para cada pregunta la regla de negocio y la confusión probable.
 3. The guía shall indicar cómo repetir la pregunta en varios días y canales.
 4. The guía shall incluir los valores de referencia del perfil `completo`.
+5. If una opción de Genie One no está disponible en todas las ediciones, then the guía shall presentarla como opcional e indicar que se puede continuar sin ella.
 
 ### Requirement 9: Portabilidad
 **Objetivo:** Como persona técnica, quiero ejecutar el laboratorio en Free Edition, Azure o AWS, para no depender de una edición.

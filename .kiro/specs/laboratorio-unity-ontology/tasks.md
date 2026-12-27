@@ -38,3 +38,5 @@ Cada tarea principal corresponde a un issue de tipo Feature y a una rama `featur
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 9.3_
 
 ## Notas de implementación
+
+- Issue 23: la guía deja de exigir la opción **Memory**, que no aparece en Genie One de Free Edition. Criterio 8.5.

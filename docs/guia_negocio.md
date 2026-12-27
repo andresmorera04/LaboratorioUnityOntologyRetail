@@ -37,8 +37,7 @@ El recorrido completo tiene 16 preguntas y tres rondas por escenario. Si dispone
 
 1. Abra el workspace de Databricks en el navegador.
 2. Pulse el icono de aplicaciones, arriba a la derecha, y elija **Genie One**. También puede [añadir `/one`](https://docs.databricks.com/aws/en/genie-one/access-genie-one) a la dirección del workspace.
-3. En la barra lateral, abra **Customizations** y después **Memory**. Si hay recuerdos sobre ventas, clientes o inventario, [elimínelos](https://docs.databricks.com/aws/en/genie-one/personalization), porque influirían en las respuestas.
-4. Pida a la persona técnica el archivo `respuestas.csv`. Se abre con Excel.
+3. Pida a la persona técnica el archivo `respuestas.csv`. Se abre con Excel.
 
 ## Reglas para que la comparación sea válida
 
@@ -46,6 +45,7 @@ El recorrido completo tiene 16 preguntas y tres rondas por escenario. Si dispone
 - **Empiece un chat nuevo** con **New chat** en cada pregunta. Si sigue en el mismo chat, Genie One usa lo anterior como contexto.
 - **No cambie el modelo** ni el nivel de esfuerzo entre un escenario y otro. Deje la opción **Auto**.
 - **No corrija** a Genie One ni le pida que recuerde algo. Si le propone guardar un recuerdo, rechácelo.
+- **Recuerdos guardados (opcional).** Si en **Customizations** aparece **Memory**, [elimine](https://docs.databricks.com/aws/en/genie-one/personalization) los recuerdos sobre ventas, clientes o inventario antes de cada parte. En Free Edition esa opción no aparece: continúe sin este paso.
 - **Si le pide una aclaración**, responda: `Usa la definición que consideres correcta.`
 - **No consulte los valores correctos** del final de esta guía hasta terminar las dos partes.
 
@@ -93,7 +93,7 @@ Puede ver las reglas publicadas en **Discover**, dentro del dominio **Andina Ret
 
 ## Parte 3. El después
 
-1. Revise otra vez **Customizations** y **Memory**, y elimine los recuerdos nuevos sobre estos temas.
+1. Confirme con la persona técnica que el job "Laboratorio retail 2: escenario después" terminó sin pasos pendientes.
 2. Haga **exactamente las mismas preguntas**, con un chat nuevo en cada una, y anótelas en las filas `despues`.
 3. Observe las citas. Ahora deberían apuntar a las metric views del esquema `semantica` o a las pages.
 4. Repita otros dos días para completar las rondas `2` y `3`.

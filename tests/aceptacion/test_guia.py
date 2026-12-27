@@ -38,6 +38,14 @@ def test_las_pages_citadas_existen(lab):
     assert citadas and set(citadas) <= {p.titulo for p in ontologia.leer_paginas(lab)}
 
 
+@pytest.mark.criterio("8.5")
+def test_memory_es_opcional_y_ningun_paso_depende_de_ella():
+    menciones = [linea for linea in GUIA.splitlines() if "Memory" in linea]
+    assert len(menciones) == 1
+    assert not re.match(r"\d+\. ", menciones[0])
+    assert "Free Edition" in menciones[0] and "continúe" in menciones[0]
+
+
 @pytest.mark.parametrize("documento", ["README.md", "docs/guia_negocio.md", "docs/guia_tecnica.md"])
 def test_los_enlaces_internos_existen(documento):
     ruta = RAIZ / documento
