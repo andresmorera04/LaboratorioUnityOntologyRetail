@@ -1,4 +1,5 @@
-# El primer dominio es el principal. Los demás son sus subdominios.
+# El primer dominio es el principal y contiene todos los activos. Los demás son sus subdominios.
+# Cada activo se escribe como esquema.nombre y lleva la etiqueta del dominio principal y la de al menos un subdominio.
 - clave: raiz
   nombre: Andina Retail
   subtitulo: Definiciones oficiales de la operación retail
@@ -6,28 +7,89 @@
     Punto de partida para cualquier pregunta sobre ventas, inventario, clientes y tiendas de Andina Retail.
     Reúne las metric views, el Genie Agent, el tablero oficial y las reglas de negocio aprobadas.
   icono: BASKET
-  activos: [mv_ventas, mv_inventario, mv_desempeno_tienda]
+  activos:
+    - semantica.mv_ventas
+    - semantica.mv_inventario
+    - semantica.mv_desempeno_tienda
+    - semantica.crecimiento_ventas_comparables
+    - semantica.clientes_activos
+    - oro.dim_canal
+    - oro.dim_cliente
+    - oro.dim_fecha
+    - oro.dim_pais
+    - oro.dim_producto
+    - oro.dim_tienda
+    - oro.fct_inventario_semanal
+    - oro.fct_presupuesto_mensual
+    - oro.fct_trafico_diario
+    - oro.fct_ventas
+    - plata.canales
+    - plata.clientes
+    - plata.devoluciones
+    - plata.inventario
+    - plata.paises
+    - plata.presupuesto
+    - plata.productos
+    - plata.tiendas
+    - plata.tipos_cambio
+    - plata.trafico
+    - plata.ventas
 - clave: ventas
   nombre: Ventas
   subtitulo: Ventas netas, margen, devoluciones y ventas comparables
   descripcion: Indicadores comerciales en USD, sin impuesto y netos de devoluciones.
   icono: RECEIPT
-  activos: [mv_ventas, crecimiento_ventas_comparables]
+  activos:
+    - semantica.mv_ventas
+    - semantica.crecimiento_ventas_comparables
+    - oro.fct_ventas
+    - oro.dim_canal
+    - oro.dim_producto
+    - oro.dim_pais
+    - oro.dim_fecha
+    - plata.ventas
+    - plata.devoluciones
+    - plata.canales
+    - plata.tipos_cambio
+    - plata.productos
+    - plata.paises
 - clave: inventario
   nombre: Inventario
   subtitulo: Existencias, rotación, GMROI y quiebres
   descripcion: Indicadores de existencias calculados sobre cortes semanales valorados a costo.
   icono: PACKAGE
-  activos: [mv_inventario, mv_desempeno_tienda]
+  activos:
+    - semantica.mv_inventario
+    - semantica.mv_desempeno_tienda
+    - oro.fct_inventario_semanal
+    - oro.dim_producto
+    - oro.dim_fecha
+    - plata.inventario
+    - plata.productos
 - clave: clientes
   nombre: Clientes
   subtitulo: Clientes físicos y jurídicos, y su actividad
   descripcion: Reglas para identificar y contar clientes activos.
   icono: USERS_THREE
-  activos: [mv_ventas, clientes_activos]
+  activos:
+    - semantica.mv_ventas
+    - semantica.clientes_activos
+    - oro.dim_cliente
+    - oro.fct_ventas
+    - plata.clientes
 - clave: tiendas
   nombre: Tiendas
   subtitulo: Conversión, productividad y cumplimiento del presupuesto
   descripcion: Indicadores de operación de la red de tiendas físicas.
   icono: CITY
-  activos: [mv_desempeno_tienda]
+  activos:
+    - semantica.mv_desempeno_tienda
+    - oro.dim_tienda
+    - oro.dim_pais
+    - oro.fct_trafico_diario
+    - oro.fct_presupuesto_mensual
+    - oro.dim_fecha
+    - plata.tiendas
+    - plata.paises
+    - plata.trafico
+    - plata.presupuesto

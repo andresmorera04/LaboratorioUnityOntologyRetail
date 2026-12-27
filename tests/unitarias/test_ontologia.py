@@ -92,9 +92,9 @@ def test_retirar_quita_las_etiquetas_antes_que_el_dominio(lab):
     assert o.retirar(api, lab) == []
     borrados = [r for m, r, _ in api.llamadas if m == "DELETE"]
     cliente = f"{o.RUTA_ASIGNACION_UC}/tables/{lab.tabla('oro', 'dim_cliente')}/tags/"
-    subdominio = borrados.index(cliente + "Andina%20Retail%2FClientes")
-    assert subdominio < borrados.index(f"{o.RUTA_ETIQUETAS}/Andina%20Retail%2FClientes")
-    assert borrados.index(cliente + "Andina%20Retail") < borrados.index(f"{o.RUTA_ETIQUETAS}/Andina%20Retail")
+    subdominio = borrados.index(cliente + "Andina Retail%2FClientes")
+    assert subdominio < borrados.index(f"{o.RUTA_ETIQUETAS}/Andina Retail%2FClientes")
+    assert borrados.index(cliente + "Andina Retail") < borrados.index(f"{o.RUTA_ETIQUETAS}/Andina Retail")
     asignadas = {(c["entity_name"], c["tag_key"]) for m, r, c in api.llamadas
                  if m == "POST" and r == o.RUTA_ASIGNACION_UC}
     retiradas = [r for r in borrados if r.startswith(o.RUTA_ASIGNACION_UC)]

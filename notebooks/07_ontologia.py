@@ -1,7 +1,8 @@
 # Databricks notebook source
 # MAGIC %md
 # MAGIC # 07. Dominios, pages y certificación
-# MAGIC Publica en Unity Ontology el contenido de la carpeta `ontologia/` y certifica los activos oficiales.
+# MAGIC Publica en Unity Ontology el contenido de la carpeta `ontologia/`, asigna a cada activo de `plata`, `oro` y `semantica`
+# MAGIC la etiqueta de sus dominios y certifica los activos oficiales.
 # MAGIC
 # MAGIC Si el workspace no permite algún paso por API, el notebook lo lista al final con las instrucciones para completarlo
 # MAGIC desde la interfaz.
@@ -29,6 +30,9 @@ ontologia.certificar(
     api, lab, resultado, tableros.buscar(api, tableros.NOMBRE_OFICIAL), agente.buscar(api)
 )
 print(f"Dominios publicados: {len(resultado.dominios)}. Pages publicadas: {len(resultado.paginas)}.")
+print(f"Activos con etiqueta de dominio: {len(resultado.etiquetas)}.")
+for activo, etiquetas in sorted(resultado.etiquetas.items()):
+    print(f"- {activo}: {', '.join(etiquetas)}")
 
 # COMMAND ----------
 
@@ -44,7 +48,8 @@ if resultado.pendientes:
         "1. Pulse Create para crear y publicar el dominio Andina Retail y sus subdominios.\n"
         f"2. Descargue {ruta} y cárguelo con Import knowledge.\n"
         "3. Revise los borradores de pages y publíquelos.\n"
-        "4. En cada activo oficial, use Assign certification."
+        "4. En cada activo oficial, use Assign certification.\n"
+        "5. En cada dominio, use Add to Domain para añadir los activos de la lista que falten."
     )
 else:
     print("Todo quedó publicado y certificado por API.")
