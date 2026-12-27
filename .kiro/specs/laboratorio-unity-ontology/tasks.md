@@ -36,12 +36,12 @@ Cada tarea principal corresponde a un issue de tipo Feature y a una rama `featur
   - _Requirements: 7.1, 7.2, 7.3, 7.4_
 - [x] 10. Guía de negocio y documentación (issue 10)
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 9.3_
-- [ ] 11. Aporte de certificar los esquemas (issue 24)
-  - [ ] 11.1 Certificar los esquemas o quitarles la certificación, también al restablecer
+- [x] 11. Aporte de certificar los esquemas (issue 24)
+  - [x] 11.1 Certificar los esquemas o quitarles la certificación, también al restablecer
     - _Requirements: 10.1, 10.6_
-  - [ ] 11.2 Comparación de aciertos y de capas usadas
+  - [x] 11.2 Comparación de aciertos y de capas usadas
     - _Requirements: 10.2, 10.3, 10.4, 10.5_
-  - [ ] 11.3 Notebook y guías
+  - [x] 11.3 Notebook y guías
     - _Requirements: 10.7_
 
 ## Notas de implementación
