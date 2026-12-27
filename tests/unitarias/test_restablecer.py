@@ -55,6 +55,8 @@ def test_retirar_el_despues_conserva_datos_jobs_y_tablero_heredado(lab, api, com
     assert tableros.buscar(api, tableros.NOMBRE_HEREDADO) and orquestacion.buscar(api, orquestacion.ANTES)
     assert not tableros.buscar(api, tableros.NOMBRE_OFICIAL) and not agente.buscar(api)
     assert not api.listar(ontologia.RUTA_DOMINIOS, "domains")
+    for esquema in ontologia.ESQUEMAS_CERTIFICABLES:
+        assert api.cuantas("DELETE", f"/schemas/{lab.esquema(esquema)}/tags/{ontologia.CERTIFICACION}$") == 1
 
 
 def test_retirar_todo_elimina_esquemas_jobs_y_catalogo(lab, api, comentarios):

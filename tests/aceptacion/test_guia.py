@@ -6,6 +6,8 @@ from pathlib import Path
 import pytest
 
 from lab_retail import ontologia
+from lab_retail.certificacion import CANAL_SIN_ESQUEMAS
+from lab_retail.evaluacion import CANAL_PRINCIPAL
 from lab_retail.preguntas import PREGUNTAS
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -30,6 +32,14 @@ def test_explica_como_repetir_en_varios_dias_y_canales():
 def test_incluye_el_valor_correcto_de_cada_pregunta():
     valores = GUIA[GUIA.index("## Valores correctos"):]
     assert all(re.search(rf"\| {p.id} \| .*\d.* \|", valores) for p in PREGUNTAS)
+
+
+@pytest.mark.criterio("10.7")
+def test_explica_las_rondas_con_y_sin_esquemas_certificados():
+    apartado = GUIA[GUIA.index("## Parte 4. ¿Aporta certificar los esquemas?"):]
+    filas = re.findall(r"^\| \d \| (Sí|No) \| `([^`]+)` \| (\d) \|$", apartado, re.M)
+    con, sin = ("Sí", CANAL_PRINCIPAL), ("No", CANAL_SIN_ESQUEMAS)
+    assert filas == [(*con, "1"), (*sin, "1"), (*sin, "2"), (*con, "2")]
 
 
 def test_las_pages_citadas_existen(lab):

@@ -88,3 +88,16 @@ def test_un_error_inesperado_de_etiqueta_no_se_oculta():
     api = ApiSimulada({"tag-policies": ErrorSimulado("INTERNAL_ERROR")})
     with pytest.raises(ErrorSimulado):
         o.crear_etiqueta(api, "x", "y")
+
+
+def test_certificar_esquemas_y_quitarla_no_toca_otros_activos(lab):
+    api = ApiSimulada()
+    o.certificar_esquemas(api, lab, True)
+    altas = {(c["entity_type"], c["entity_name"], c["tag_value"]) for m, _, c in api.llamadas if m == "POST"}
+    assert altas == {("schemas", lab.esquema(e), "certified") for e in ("semantica", "plata", "oro")}
+    api.llamadas.clear()
+    o.certificar_esquemas(api, lab, False)
+    assert {(m, r) for m, r, _ in api.llamadas} == {
+        ("DELETE", f"{o.RUTA_ASIGNACION_UC}/schemas/{lab.esquema(e)}/tags/{o.CERTIFICACION}")
+        for e in ("semantica", "plata", "oro")
+    }
