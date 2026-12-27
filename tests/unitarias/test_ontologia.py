@@ -10,10 +10,12 @@ def test_contenido_de_dominios_y_pages(lab):
     paginas = o.leer_paginas(lab)
     claves = {d.clave for d in dominios}
     activos = set(s.metric_views(lab)) | set(o.FUNCIONES)
+    esquemas = {"plata", "oro", "semantica"}
     assert len(dominios) == 5 and len(paginas) == 18
     assert len({p.titulo for p in paginas}) == len(paginas)
     for d in dominios:
-        assert len(d.subtitulo) <= 280 and len(d.descripcion) <= 4096 and set(d.activos) <= activos
+        assert len(d.subtitulo) <= 280 and len(d.descripcion) <= 4096
+        assert {a.split(".")[0] for a in d.activos} <= esquemas and len(set(d.activos)) == len(d.activos)
     for p in paginas:
         assert p.dominio in claves and p.sinonimos and p.activos and set(p.activos) <= activos
         assert len(p.titulo) <= 200 and "{catalogo}" not in p.cuerpo and "## Definición" in p.cuerpo
@@ -79,9 +81,48 @@ def test_retirar_solo_elimina_los_dominios_del_laboratorio(lab):
     api = ApiSimulada()
     ajeno = api.pedir("POST", o.RUTA_DOMINIOS, {"tag_key": "Finanzas"})
     o.publicar(api, lab, "metastore")
-    assert o.retirar(api) == []
+    assert o.retirar(api, lab) == []
     restantes = [d["tag_key"] for d in api.listar(o.RUTA_DOMINIOS, "domains")]
     assert restantes == [ajeno["tag_key"]]
+
+
+def test_retirar_quita_las_etiquetas_antes_que_el_dominio(lab):
+    api = ApiSimulada()
+    o.publicar(api, lab, "metastore")
+    assert o.retirar(api, lab) == []
+    borrados = [r for m, r, _ in api.llamadas if m == "DELETE"]
+    cliente = f"{o.RUTA_ASIGNACION_UC}/tables/{lab.tabla('oro', 'dim_cliente')}/tags/"
+    subdominio = borrados.index(cliente + "Andina Retail%2FClientes")
+    assert subdominio < borrados.index(f"{o.RUTA_ETIQUETAS}/Andina Retail%2FClientes")
+    assert borrados.index(cliente + "Andina Retail") < borrados.index(f"{o.RUTA_ETIQUETAS}/Andina Retail")
+    asignadas = {(c["entity_name"], c["tag_key"]) for m, r, c in api.llamadas
+                 if m == "POST" and r == o.RUTA_ASIGNACION_UC}
+    retiradas = [r for r in borrados if r.startswith(o.RUTA_ASIGNACION_UC)]
+    assert len(retiradas) == len(asignadas)
+
+
+def test_retirar_conserva_las_etiquetas_ajenas(lab):
+    api = ApiSimulada()
+    api.pedir("POST", o.RUTA_DOMINIOS, {"tag_key": "Finanzas"})
+    o.publicar(api, lab, "metastore")
+    o.retirar(api, lab)
+    borrados = [r for m, r, _ in api.llamadas if m == "DELETE"]
+    assert not [r for r in borrados if "Finanzas" in r or o.CERTIFICACION in r]
+
+
+def test_repetir_con_etiquetas_ya_asignadas_no_deja_pendientes(lab):
+    api = ApiSimulada({"entity-tag-assignments": ErrorSimulado("ALREADY_EXISTS")})
+    resultado = o.publicar(api, lab, "metastore")
+    assert not resultado.pendientes
+    assert resultado.etiquetas["oro.dim_cliente"] == ["Andina Retail", "Andina Retail/Clientes"]
+
+
+def test_un_activo_que_falla_no_detiene_los_demas(lab):
+    api = ApiSimulada({"entity-tag-assignments .*dim_cliente": ErrorSimulado("PERMISSION_DENIED", "sin permiso")})
+    resultado = o.publicar(api, lab, "metastore")
+    assert len(resultado.pendientes) == 2
+    assert all("oro.dim_cliente" in p and "PERMISSION_DENIED" in p for p in resultado.pendientes)
+    assert "oro.dim_cliente" not in resultado.etiquetas and "oro.dim_tienda" in resultado.etiquetas
 
 
 def test_un_error_inesperado_de_etiqueta_no_se_oculta():

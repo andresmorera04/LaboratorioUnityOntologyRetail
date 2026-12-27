@@ -44,10 +44,15 @@ class Pagina:
 
 @dataclass
 class Resultado:
-    """Resumen de una publicación. `pendientes` lista lo que una persona debe completar en la interfaz."""
+    """Resumen de una publicación.
+
+    `etiquetas` guarda los dominios asignados a cada activo y `pendientes`, lo que una persona debe completar en la
+    interfaz.
+    """
 
     dominios: dict[str, dict] = field(default_factory=dict)
     paginas: dict[str, str] = field(default_factory=dict)
+    etiquetas: dict[str, list[str]] = field(default_factory=dict)
     pendientes: list[str] = field(default_factory=list)
 
 
@@ -83,6 +88,11 @@ def crear_etiqueta(api: Api, clave: str, descripcion: str) -> None:
             raise
 
 
+def _ruta_etiqueta(ruta: str, tipo: str, objeto: str, clave: str) -> str:
+    """Ruta de una asignación. La clave se codifica porque los subdominios contienen una barra."""
+    return f"{ruta}/{tipo}/{objeto}/tags/{clave.replace('/', '%2F')}"
+
+
 def etiquetar(api: Api, tipo: str, objeto: str, clave: str, valor: str | None = None) -> None:
     """Etiqueta un objeto de Unity Catalog (tables, functions) o del workspace (dashboards, geniespaces)."""
     es_workspace = tipo in ("dashboards", "geniespaces")
@@ -96,14 +106,14 @@ def etiquetar(api: Api, tipo: str, objeto: str, clave: str, valor: str | None = 
         if codigo_error(error) not in ("ALREADY_EXISTS", "RESOURCE_ALREADY_EXISTS"):
             raise
         if valor is not None:
-            api.pedir("PATCH", f"{ruta}/{tipo}/{objeto}/tags/{clave}", cuerpo, {"update_mask": "tag_value"})
+            api.pedir("PATCH", _ruta_etiqueta(ruta, tipo, objeto, clave), cuerpo, {"update_mask": "tag_value"})
 
 
 def quitar_etiqueta(api: Api, tipo: str, objeto: str, clave: str) -> None:
     """Quita una etiqueta. No hace nada si el objeto no la tiene."""
     ruta = RUTA_ASIGNACION_WS if tipo in ("dashboards", "geniespaces") else RUTA_ASIGNACION_UC
     try:
-        api.pedir("DELETE", f"{ruta}/{tipo}/{objeto}/tags/{clave}")
+        api.pedir("DELETE", _ruta_etiqueta(ruta, tipo, objeto, clave))
     except Exception as error:
         if "NOT_FOUND" not in codigo_error(error) and "DOES_NOT_EXIST" not in codigo_error(error):
             raise
@@ -111,6 +121,17 @@ def quitar_etiqueta(api: Api, tipo: str, objeto: str, clave: str) -> None:
 
 def _tipo_activo(activo: str) -> str:
     return "functions" if activo in FUNCIONES else "tables"
+
+
+def _objeto(lab: Laboratorio, activo: str) -> tuple[str, str]:
+    """Tipo y nombre completo de un activo escrito como `esquema.nombre`."""
+    esquema, nombre = activo.split(".")
+    return _tipo_activo(nombre), lab.tabla(esquema, nombre)
+
+
+def _asignar_dominio(api: Api, lab: Laboratorio, resultado: Resultado, activo: str, etiqueta: str) -> None:
+    etiquetar(api, *_objeto(lab, activo), etiqueta)
+    resultado.etiquetas.setdefault(activo, []).append(etiqueta)
 
 
 # --- Dominios -------------------------------------------------------------------------------------------------------
@@ -230,7 +251,7 @@ def publicar(api: Api, lab: Laboratorio, metastore: str, raiz: Path = RAIZ) -> R
         for activo in dominio.activos:
             intentar(
                 resultado, f"Añadir {activo} al dominio {dominio.nombre}",
-                lambda a=activo, c=creado: etiquetar(api, _tipo_activo(a), lab.tabla("semantica", a), c["tag_key"]),
+                lambda a=activo, c=creado: _asignar_dominio(api, lab, resultado, a, c["tag_key"]),
             )
 
     paginas_por_dominio: dict[str, dict[str, str]] = {}
@@ -316,26 +337,35 @@ def documento_para_importar(lab: Laboratorio, raiz: Path = RAIZ) -> str:
 # --- Retiro ---------------------------------------------------------------------------------------------------------
 
 
-def retirar(api: Api, raiz: Path = RAIZ) -> list[str]:
-    """Elimina solo los dominios del laboratorio, con sus pages, y sus etiquetas. Devuelve lo que no pudo eliminar."""
+def retirar(api: Api, lab: Laboratorio, raiz: Path = RAIZ) -> list[str]:
+    """Elimina solo los dominios del laboratorio, con sus pages, y sus etiquetas. Devuelve lo que no pudo eliminar.
+
+    Las etiquetas se quitan primero de cada activo: al eliminar una etiqueta gobernada, sus asignaciones permanecen.
+    """
     resultado = Resultado()
     dominios = leer_dominios(raiz)
     principal = dominios[0].nombre
-    propias = {principal}
+    propias = {principal: dominios[0]}
     for dominio in dominios[1:]:
-        propias |= {f"{principal}/{dominio.nombre}", f"{principal} {dominio.nombre}"}
+        propias |= dict.fromkeys((f"{principal}/{dominio.nombre}", f"{principal} {dominio.nombre}"), dominio)
     encontrados = intentar(
         resultado, "Consultar los dominios",
         lambda: [d for d in api.listar(RUTA_DOMINIOS, "domains") if d["tag_key"] in propias],
     ) or []
     # Los subdominios se eliminan antes que el dominio principal.
     for dominio in sorted(encontrados, key=lambda d: d["tag_key"] == principal):
+        etiqueta = dominio["tag_key"]
+        for activo in propias[etiqueta].activos:
+            intentar(
+                resultado, f"Quitar la etiqueta {etiqueta} de {activo}",
+                lambda a=activo, e=etiqueta: quitar_etiqueta(api, *_objeto(lab, a), e),
+            )
         intentar(
-            resultado, f"Eliminar el dominio {dominio['tag_key']}",
+            resultado, f"Eliminar el dominio {etiqueta}",
             lambda d=dominio: api.pedir("DELETE", f"/api/2.0/{d['name']}", consulta={"force": "true"}),
         )
         intentar(
-            resultado, f"Eliminar la etiqueta {dominio['tag_key']}",
-            lambda d=dominio: api.pedir("DELETE", f"{RUTA_ETIQUETAS}/{d['tag_key'].replace('/', '%2F')}"),
+            resultado, f"Eliminar la etiqueta {etiqueta}",
+            lambda e=etiqueta: api.pedir("DELETE", f"{RUTA_ETIQUETAS}/{e.replace('/', '%2F')}"),
         )
     return resultado.pendientes

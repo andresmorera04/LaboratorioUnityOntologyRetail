@@ -76,7 +76,7 @@ def _quitar_obsoletos(api: Api, lab: Laboratorio, resultado: Resultado) -> None:
 
 def retirar_despues(spark: SparkSession, api: Api, lab: Laboratorio) -> list[str]:
     """Vuelve al escenario antes. Conserva los datos, las vistas heredadas y los jobs. Devuelve lo pendiente."""
-    resultado = Resultado(pendientes=ontologia.retirar(api))
+    resultado = Resultado(pendientes=ontologia.retirar(api, lab))
     intentar(resultado, "Eliminar el Genie Agent", lambda: _eliminar_agente(api))
     intentar(resultado, "Eliminar el tablero oficial", lambda: _eliminar_tablero(api, tableros.NOMBRE_OFICIAL))
     _quitar_obsoletos(api, lab, resultado)
@@ -88,7 +88,7 @@ def retirar_despues(spark: SparkSession, api: Api, lab: Laboratorio) -> list[str
 
 def retirar_todo(spark: SparkSession, api: Api, lab: Laboratorio) -> list[str]:
     """Elimina el laboratorio completo, incluidos los datos y los jobs. Devuelve lo pendiente."""
-    resultado = Resultado(pendientes=ontologia.retirar(api))
+    resultado = Resultado(pendientes=ontologia.retirar(api, lab))
     intentar(resultado, "Eliminar el Genie Agent", lambda: _eliminar_agente(api))
     for nombre in (tableros.NOMBRE_OFICIAL, tableros.NOMBRE_HEREDADO):
         intentar(resultado, f"Eliminar el tablero {nombre}", lambda n=nombre: _eliminar_tablero(api, n))

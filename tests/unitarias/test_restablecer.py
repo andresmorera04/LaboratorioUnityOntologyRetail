@@ -78,6 +78,11 @@ def test_conserva_el_catalogo_si_tiene_otros_esquemas(lab, api, comentarios):
     assert not [s for s in spark.eliminados() if "CATALOG" in s]
 
 
+def test_las_tablas_no_conservan_etiquetas_de_dominio(lab, api, comentarios):
+    assert restablecer.retirar_despues(SparkSimulado(comentarios), api, lab) == []
+    assert api.cuantas("DELETE", r"dim_cliente/tags/Andina Retail") == 2
+
+
 def test_un_esquema_que_no_existe_no_es_un_error(lab, api, comentarios):
     del comentarios[lab.esquema("semantica")]
     assert restablecer.retirar_despues(SparkSimulado(comentarios), api, lab) == []

@@ -61,10 +61,29 @@ Cuando la primera ronda esté anotada, repita el paso 3 con la acción `ejecutar
 |---|---|
 | `capa_semantica` | Crea tres metric views y dos funciones, y documenta oro |
 | `agente_y_tablero` | Crea el Genie Agent y el tablero oficial |
-| `ontologia` | Publica cinco dominios y 18 pages, y certifica los activos |
+| `ontologia` | Publica cinco dominios y 18 pages, asigna a cada activo la etiqueta de sus dominios y certifica los oficiales |
 | `validar` | Compara las metric views con un cálculo independiente |
 
 Abra la salida de `ontologia`. Si la API rechazó algún paso, encontrará la lista de pendientes y un archivo para importar las pages desde la interfaz.
+
+### Comprobar los dominios de cada tabla
+
+Cada tabla de `plata` y `oro` y cada objeto de `semantica` lleva la etiqueta `Andina Retail` y la de al menos un subdominio. Por ejemplo, `dim_cliente` lleva `Andina Retail` y `Andina Retail/Clientes`. Son dos etiquetas porque la del subdominio [no añade la del dominio principal](https://docs.databricks.com/aws/en/uc-semantics/domains).
+
+Esta consulta debe devolver 24 filas: 11 tablas de `plata`, 10 de `oro` y tres metric views.
+
+```sql
+SELECT schema_name, table_name, array_join(sort_array(collect_list(tag_name)), ', ') AS dominios
+FROM <catálogo>.information_schema.table_tags
+WHERE tag_name LIKE 'Andina Retail%' AND schema_name IN ('plata', 'oro', 'semantica')
+GROUP BY ALL
+ORDER BY ALL
+```
+
+- **Funciones**: no aparecen en esa consulta. Compruébelas en Catalog Explorer.
+- **Permisos**: si no es propietario de las tablas, necesita [`APPLY TAG`](https://docs.databricks.com/aws/en/database-objects/tags) sobre ellas y `ASSIGN` sobre las etiquetas.
+- **Laboratorio ya desplegado**: actualice la carpeta con **Pull** y ejecute solo `07_ontologia` con el mismo catálogo. No modifica los datos.
+- **Tabla nueva**: añádala a `ontologia/dominios.yaml`. Las pruebas fallan si falta.
 
 ## 5. Evaluar
 
