@@ -41,7 +41,7 @@ def test_reconoce_las_capas_que_lee_una_consulta(lab, sentencia, esperado):
         ("UpdateTagSecurableAssignments",
          r'{"changes":"{\"add_tags\":[{\"key\":\"system.certification_status\",\"value\":\"certified\"}]}"}', True),
         ("UpdateTagSecurableAssignments",
-         r'{"changes":"{\"remove_tags\":[{\"key\":\"system.certification_status\",\"value\":\"certified\"}]}"}', False),
+         r'{"changes":"{\"remove\":[\"system.certification_status\"]}"}', False),
         ("UpdateTagSecurableAssignments",
          r'{"changes":"{\"add_tags\":[{\"key\":\"system.certification_status\",\"value\":\"deprecated\"}]}"}', False),
         ("createEntityTagAssignment",
