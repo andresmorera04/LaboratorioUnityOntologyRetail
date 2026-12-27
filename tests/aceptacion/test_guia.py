@@ -32,6 +32,14 @@ def test_incluye_el_valor_correcto_de_cada_pregunta():
     assert all(re.search(rf"\| {p.id} \| .*\d.* \|", valores) for p in PREGUNTAS)
 
 
+@pytest.mark.criterio("8.5")
+def test_memory_es_opcional_y_ningun_paso_depende_de_ella():
+    menciones = [linea for linea in GUIA.splitlines() if "Memory" in linea]
+    assert len(menciones) == 1
+    assert not re.match(r"\d+\. ", menciones[0])
+    assert "Free Edition" in menciones[0] and "continúe" in menciones[0]
+
+
 def test_las_pages_citadas_existen(lab):
     tabla = GUIA[GUIA.index("## Preguntas conceptuales"): GUIA.index("## Valores correctos")]
     citadas = re.findall(r"^\| `.*\| ([^|]+) \|$", tabla, re.M)

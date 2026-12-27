@@ -143,7 +143,7 @@ ontologia/paginas/     # Una page por archivo Markdown
 | API de dominios o pages no disponible | Se exporta el contenido y se muestran los pasos de la interfaz |
 | Genie One acierta en el "antes" | Se registra tal cual. La consistencia entre repeticiones también cuenta |
 | Genie One tarda en incorporar el contexto | La guía pide verificar las fuentes citadas antes de puntuar |
-| Memoria de Genie One | La guía pide un chat nuevo por pregunta y borrar recuerdos |
+| Memoria de Genie One | La guía pide un chat nuevo por pregunta y rechazar los recuerdos. Borrarlos es opcional, porque **Memory** no aparece en Free Edition |
 
 ## Trazabilidad
 
