@@ -1,0 +1,23 @@
+{
+  "feature_name": "contexto-automatico",
+  "created_at": "2026-12-28T00:47:35Z",
+  "updated_at": "2026-12-28T00:47:35Z",
+  "language": "es",
+  "phase": "tasks-generated",
+  "approvals": {
+    "requirements": {
+      "generated": true,
+      "approved": false
+    },
+    "design": {
+      "generated": true,
+      "approved": false
+    },
+    "tasks": {
+      "generated": true,
+      "approved": false
+    }
+  },
+  "ready_for_implementation": false,
+  "notas": "El responsable pidió estos cambios el 27 de diciembre de 2026 (hora de Costa Rica). La implementación se prepara a la vez que la especificación y no se integra hasta que apruebe las tres fases en el pull request."
+}
