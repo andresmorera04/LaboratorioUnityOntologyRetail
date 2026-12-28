@@ -32,14 +32,20 @@
 
 ## Asignación
 
-Todos los activos llevan `Andina Retail`. Los subdominios son:
+Todos los activos llevan `Andina Retail`. Cada uno va al subdominio del que trata, y lleva varios solo si sus datos sirven directamente a varias áreas. El responsable aprobó esta asignación el 27 de diciembre de 2026:
 
 | Subdominio | `plata` | `oro` | `semantica` |
 |---|---|---|---|
-| Ventas | `ventas`, `devoluciones`, `canales`, `tipos_cambio`, `productos`, `paises` | `fct_ventas`, `dim_canal`, `dim_producto`, `dim_pais`, `dim_fecha` | `mv_ventas`, `crecimiento_ventas_comparables` |
+| Ventas | `ventas`, `devoluciones`, `canales`, `tipos_cambio`, `productos`, `paises`, `presupuesto` | `fct_ventas`, `dim_canal`, `dim_producto`, `dim_pais`, `dim_fecha`, `fct_presupuesto_mensual` | `mv_ventas`, `crecimiento_ventas_comparables` |
 | Inventario | `inventario`, `productos` | `fct_inventario_semanal`, `dim_producto`, `dim_fecha` | `mv_inventario`, `mv_desempeno_tienda` |
-| Clientes | `clientes` | `dim_cliente`, `fct_ventas` | `mv_ventas`, `clientes_activos` |
+| Clientes | `clientes`, `ventas`, `paises` | `dim_cliente`, `fct_ventas`, `dim_pais`, `dim_fecha` | `mv_ventas`, `clientes_activos` |
 | Tiendas | `tiendas`, `paises`, `trafico`, `presupuesto` | `dim_tienda`, `dim_pais`, `fct_trafico_diario`, `fct_presupuesto_mensual`, `dim_fecha` | `mv_desempeno_tienda` |
+
+### Decisiones del responsable
+
+- `bronce` queda sin etiquetas, porque contiene datos sin depurar.
+- `crecimiento_ventas_comparables` va solo en Ventas.
+- `mv_desempeno_tienda` no va en Ventas, para que `mv_ventas` sea la única referencia de ventas.
 
 ## Flujos
 
@@ -50,7 +56,7 @@ Todos los activos llevan `Andina Retail`. Los subdominios son:
 
 | Criterio | Prueba |
 |---|---|
-| 1.1, 1.2, 1.3, 1.6 | Aceptación: etiquetas asignadas en la API simulada |
+| 1.1, 1.2, 1.3, 1.6, 1.7 | Aceptación: etiquetas asignadas en la API simulada |
 | 1.4, 1.5 | Unitarias: repetición con asignaciones existentes, y fallo de un solo activo |
 | 2.1 | Integral: el YAML coincide con las tablas que crean `plata` y `oro` |
 | 2.2 | Aceptación: contenido de la guía técnica |

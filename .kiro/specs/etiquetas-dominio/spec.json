@@ -19,5 +19,5 @@
     }
   },
   "ready_for_implementation": true,
-  "notas": "El responsable aprobó el pull request 27, que incluye las tres fases, el 27 de diciembre de 2026, después de preparada la implementación. Falta que confirme qué dominios lleva cada activo antes de aplicar las etiquetas en el workspace."
+  "notas": "El responsable aprobó el pull request 27, que incluye las tres fases, el 27 de diciembre de 2026, después de preparada la implementación. Ese mismo día confirmó qué subdominios lleva cada activo."
 }

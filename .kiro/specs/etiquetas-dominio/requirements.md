@@ -22,6 +22,7 @@ Los dominios del laboratorio solo contienen las metric views y las funciones de 
 4. When se repite la publicación, the laboratorio shall conservar las etiquetas sin duplicarlas ni informar errores.
 5. If no se puede asignar una etiqueta, then the laboratorio shall indicar el activo, el dominio y el motivo, y continuar con los demás.
 6. The laboratorio shall mantener las etiquetas de dominio fuera de `bronce`, de `heredado` y de las columnas.
+7. The laboratorio shall usar los subdominios que aprobó el responsable, recogidos en el diseño.
 
 ### Requirement 2: Cobertura
 **Objetivo:** Como persona técnica, quiero detectar los activos sin dominio, para que una tabla nueva no quede olvidada.
