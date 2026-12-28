@@ -1,6 +1,7 @@
 """Pruebas de aceptación: comprueban los criterios de `requirements.md`, citados por número en cada prueba."""
 
 import re
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,7 @@ from lab_retail import (
     bronce,
     calidad,
     catalogos,
+    certificacion,
     configuracion,
     evaluacion,
     heredado,
@@ -299,3 +301,38 @@ def test_catalogo_perfil_y_warehouse_son_parametros(lab):
 def test_sin_descargas_ni_credenciales():
     for archivo, texto in codigo_fuente().items():
         assert not re.search(r"dapi[0-9a-f]{8}|requests\.|urllib|%pip|password\s*=", texto), archivo
+
+
+# --- 10. Aporte de certificar los esquemas ----------------------------------------------------------------------------
+
+
+@pytest.mark.criterio("10.1", "10.6")
+def test_la_certificacion_de_esquemas_se_activa_y_se_quita_aparte(lab):
+    api = ApiSimulada()
+    ontologia.certificar(api, lab, ontologia.Resultado(), None, None)
+    assert api.cuantas("POST", "entity-tag") and "schemas" not in str(api.llamadas)
+    notebook = (RAIZ / "notebooks/10_certificacion_esquemas.py").read_text("utf-8")
+    assert "certificar_esquemas" in notebook and "certificar_esquemas" in (
+        RAIZ / "src/lab_retail/restablecer.py"
+    ).read_text("utf-8")
+
+
+@pytest.mark.criterio("10.2")
+def test_compara_el_despues_con_y_sin_esquemas_certificados():
+    verdad = {p.id: {"total": 100.0} for p in PREGUNTAS}
+    filas = [f"despues;{canal};1;{p.id};;{valor}" for p in PREGUNTAS
+             for canal, valor in ((evaluacion.CANAL_PRINCIPAL, 100), (certificacion.CANAL_SIN_ESQUEMAS, 50))]
+    respuestas = evaluacion.leer_respuestas("\n".join([";".join(evaluacion.COLUMNAS), *filas]))
+    comparacion = certificacion.comparar(respuestas, verdad)
+    assert len(comparacion) == 16 and "mejora" in certificacion.conclusion(comparacion)
+
+
+@pytest.mark.criterio("10.3", "10.4", "10.5")
+def test_muestra_las_capas_usadas_sin_exponer_correos(lab):
+    inicio = datetime(2026, 12, 27)
+    usos = certificacion.usos(
+        [(inicio, "persona@empresa.com")], [(inicio, "persona@empresa.com", "SELECT 1 FROM otro.a.b")], None, [], lab
+    )
+    (fila,) = certificacion.resumir_usos(usos)
+    assert fila["Solo datos ajenos"] == 1 and "@" not in str(fila)
+    assert {"semantica", "plata", "oro", "heredado"} <= set(fila)

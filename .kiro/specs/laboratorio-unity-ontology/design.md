@@ -135,6 +135,16 @@ ontologia/paginas/     # Una page por archivo Markdown
 5. **Mismas preguntas** en Genie One, y por otros canales, y registro.
 6. **Comparación** de exactitud y consistencia.
 
+### Aporte de certificar los esquemas
+
+El job del después no certifica esquemas. Ese es el caso base ("sin esquemas"), y la certificación se activa o se quita aparte, con `10_certificacion_esquemas`.
+
+- **Orden de las rondas**: con, sin, sin, con. Así lo que Genie One aprende con el uso se reparte entre los dos casos.
+- **Mismo usuario** en las cuatro rondas. En el antes, el administrador recibió respuestas basadas en tablas de otros laboratorios.
+- **Aciertos**: el canal `Genie One sin esquemas` separa los dos casos en `respuestas.csv`. La diferencia se contrasta con una prueba de signos exacta por pregunta.
+- **Capas usadas**: `system.query.history` tiene el SQL de Genie One, y `system.access.audit`, la hora de cada pregunta y de cada cambio de certificación. No hace falta anotar las citas ni cuándo se hizo el cambio.
+- **Límite**: esos nombres de acción de la auditoría se observaron en Free Edition en diciembre de 2026. El notebook contrasta el estado deducido con las etiquetas actuales y avisa si no coinciden.
+
 ## Errores y riesgos
 
 | Riesgo | Tratamiento |
@@ -162,6 +172,10 @@ ontologia/paginas/     # Una page por archivo Markdown
 | 7.1, 7.2, 7.3, 7.4 | `evaluacion` |
 | 8.1, 8.2, 8.3, 8.4 | `docs/guia_negocio.md` |
 | 9.1, 9.2, 9.3 | `configuracion`, notebooks |
+| 10.1 | `ontologia` |
+| 10.2, 10.3, 10.4, 10.5 | `certificacion` |
+| 10.6 | `restablecer` |
+| 10.7 | `docs/guia_negocio.md` |
 
 ## Estrategia de pruebas
 

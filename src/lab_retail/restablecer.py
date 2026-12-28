@@ -80,6 +80,10 @@ def retirar_despues(spark: SparkSession, api: Api, lab: Laboratorio) -> list[str
     intentar(resultado, "Eliminar el Genie Agent", lambda: _eliminar_agente(api))
     intentar(resultado, "Eliminar el tablero oficial", lambda: _eliminar_tablero(api, tableros.NOMBRE_OFICIAL))
     _quitar_obsoletos(api, lab, resultado)
+    intentar(
+        resultado, "Quitar la certificación de los esquemas",
+        lambda: ontologia.certificar_esquemas(api, lab, certificado=False),
+    )
     intentar(resultado, "Eliminar la capa semántica", lambda: _eliminar_esquema(spark, lab, "semantica"))
     for sentencia in semantica.sentencias_llaves(lab, quitar=True) + semantica.sentencias_comentarios(lab, quitar=True):
         intentar(resultado, f"Ejecutar {sentencia}", lambda s=sentencia: spark.sql(s))
