@@ -15,6 +15,9 @@ Corresponde al issue 26 y a la rama `feature/etiquetas-dominio`.
 - [x] 3. Comprobación por una persona
   - El notebook muestra los dominios de cada activo y la guía técnica incluye la consulta
   - _Requirements: 2.2_
-- [ ] 4. Aplicación en Free Edition
+- [x] 4. Asignación aprobada por el responsable
+  - La prueba de aceptación compara cada activo con la asignación aprobada
+  - _Requirements: 1.7_
+- [x] 5. Aplicación en Free Edition
   - La consulta de la guía muestra las 24 tablas y metric views con sus dominios. Se ejecuta cuando el responsable lo indique
   - _Requirements: 1.1, 1.2, 1.3_

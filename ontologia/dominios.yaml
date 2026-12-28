@@ -47,12 +47,14 @@
     - oro.dim_producto
     - oro.dim_pais
     - oro.dim_fecha
+    - oro.fct_presupuesto_mensual
     - plata.ventas
     - plata.devoluciones
     - plata.canales
     - plata.tipos_cambio
     - plata.productos
     - plata.paises
+    - plata.presupuesto
 - clave: inventario
   nombre: Inventario
   subtitulo: Existencias, rotación, GMROI y quiebres
@@ -76,7 +78,11 @@
     - semantica.clientes_activos
     - oro.dim_cliente
     - oro.fct_ventas
+    - oro.dim_pais
+    - oro.dim_fecha
     - plata.clientes
+    - plata.ventas
+    - plata.paises
 - clave: tiendas
   nombre: Tiendas
   subtitulo: Conversión, productividad y cumplimiento del presupuesto

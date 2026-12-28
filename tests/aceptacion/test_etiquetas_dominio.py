@@ -49,3 +49,50 @@ def test_no_etiqueta_bronce_heredado_ni_columnas(lab, etiquetas):
 @pytest.mark.criterio("etiquetas-dominio 2.2")
 def test_la_guia_explica_como_comprobar_las_etiquetas():
     assert "information_schema.table_tags" in (RAIZ / "docs/guia_tecnica.md").read_text(encoding="utf-8")
+
+
+# Asignación que aprobó el responsable el 27 de diciembre de 2026.
+APROBADA = {
+    "semantica": {
+        "mv_ventas": "Ventas Clientes",
+        "mv_inventario": "Inventario",
+        "mv_desempeno_tienda": "Tiendas Inventario",
+        "crecimiento_ventas_comparables": "Ventas",
+        "clientes_activos": "Clientes",
+    },
+    "oro": {
+        "fct_ventas": "Ventas Clientes",
+        "fct_inventario_semanal": "Inventario",
+        "fct_trafico_diario": "Tiendas",
+        "fct_presupuesto_mensual": "Tiendas Ventas",
+        "dim_cliente": "Clientes",
+        "dim_tienda": "Tiendas",
+        "dim_producto": "Ventas Inventario",
+        "dim_canal": "Ventas",
+        "dim_pais": "Ventas Tiendas Clientes",
+        "dim_fecha": "Ventas Inventario Tiendas Clientes",
+    },
+    "plata": {
+        "ventas": "Ventas Clientes",
+        "devoluciones": "Ventas",
+        "canales": "Ventas",
+        "tipos_cambio": "Ventas",
+        "productos": "Ventas Inventario",
+        "inventario": "Inventario",
+        "clientes": "Clientes",
+        "tiendas": "Tiendas",
+        "trafico": "Tiendas",
+        "presupuesto": "Tiendas Ventas",
+        "paises": "Ventas Tiendas Clientes",
+    },
+}
+
+
+@pytest.mark.criterio("etiquetas-dominio 1.7")
+def test_los_subdominios_son_los_aprobados(lab, etiquetas):
+    esperadas = {
+        lab.tabla(esquema, activo): {"Andina Retail", *(f"Andina Retail/{s}" for s in subdominios.split())}
+        for esquema, activos in APROBADA.items()
+        for activo, subdominios in activos.items()
+    }
+    assert {nombre: claves for (_, nombre), claves in etiquetas.items()} == esperadas
