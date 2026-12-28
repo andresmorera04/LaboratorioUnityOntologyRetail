@@ -98,7 +98,26 @@ Puede ver las reglas publicadas en **Discover**, dentro del dominio **Andina Ret
 3. Observe las citas. Ahora deberían apuntar a las metric views del esquema `semantica` o a las pages.
 4. Repita otros dos días para completar las rondas `2` y `3`.
 
-## Parte 4. La misma pregunta por otros canales
+## Parte 4. ¿Aporta certificar los esquemas?
+
+El job del después certifica las metric views, pero no los esquemas que contienen las tablas. Esta parte mide si certificar también `semantica`, `plata` y `oro` cambia las respuestas. Es opcional y sustituye a las tres rondas de la parte 3.
+
+| Orden | Esquemas certificados | Columna `canal` | Columna `ronda` |
+|---|---|---|---|
+| 1 | Sí | `Genie One` | 1 |
+| 2 | No | `Genie One sin esquemas` | 1 |
+| 3 | No | `Genie One sin esquemas` | 2 |
+| 4 | Sí | `Genie One` | 2 |
+
+1. Antes de los pasos 1, 2 y 4, pida a la persona técnica que cambie la certificación con el notebook `10_certificacion_esquemas`.
+2. Espere al menos una hora después de cada cambio. La documentación no indica cuánto tarda Genie One en tenerlo en cuenta.
+3. Haga las 16 preguntas en cada paso y anótelas con el escenario `despues`.
+
+**Haga las cuatro rondas con el mismo usuario**, y que ese usuario no tenga acceso a otros datos. Si ve tablas de otros proyectos, Genie One puede responder con ellas. El orden importa: reparte entre los dos casos lo que Genie One aprende con el uso.
+
+No hace falta anotar las citas. El notebook muestra qué capa usó cada respuesta.
+
+## Parte 5. La misma pregunta por otros canales
 
 Una definición oficial debe dar el mismo valor en cualquier canal. Repita al menos el recorrido corto en estos:
 
@@ -112,7 +131,7 @@ El teléfono también sirve para el antes. El Genie Agent no, porque se crea en 
 
 Compare además P01, P02, P05 y P16 con el **Tablero oficial de desempeño retail**. Las cifras deben ser las mismas.
 
-## Parte 5. El resultado
+## Parte 6. El resultado
 
 1. Entregue el archivo a la persona técnica, que lo sube al volumen y ejecuta el notebook `09_evaluar`.
 2. Lea la tabla de resultados. Cada fila es un escenario y un canal.

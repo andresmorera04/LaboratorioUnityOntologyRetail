@@ -4,7 +4,7 @@
 # MAGIC
 # MAGIC | Alcance | Qué elimina |
 # MAGIC |---|---|
-# MAGIC | `solo el después` | Dominios, pages, Genie Agent, tablero oficial, capa semántica, comentarios y llaves de oro. Conserva los datos |
+# MAGIC | `solo el después` | Dominios, pages, Genie Agent, tablero oficial, capa semántica, comentarios y llaves de oro, y certificación de esquemas. Conserva los datos |
 # MAGIC | `todo` | Lo anterior y, además, los datos, el tablero heredado, los jobs y el catálogo |
 # MAGIC
 # MAGIC Para continuar, escriba el nombre del catálogo en `confirmar`. **Esta acción no se puede deshacer.**

@@ -98,3 +98,15 @@ El laboratorio demuestra a personas de negocio de una empresa de retail multinac
 1. The laboratorio shall funcionar solo con cómputo serverless y un SQL warehouse 2X-Small.
 2. The laboratorio shall recibir catálogo, perfil y warehouse como parámetros.
 3. The laboratorio shall funcionar sin descargas externas ni credenciales en el código.
+
+### Requirement 10: Aporte de certificar los esquemas
+**Objetivo:** Como responsable del laboratorio, quiero comparar el escenario después con y sin los esquemas `semantica`, `plata` y `oro` certificados, para saber si esa certificación mejora las respuestas.
+
+#### Criterios de aceptación
+1. When una persona lo solicita, the laboratorio shall certificar los tres esquemas o quitarles la certificación, sin modificar la de otros activos.
+2. When existen respuestas de ambos casos, the evaluación shall comparar los aciertos por pregunta e indicar si la diferencia supera la variación normal.
+3. When se consulta el historial, the laboratorio shall mostrar qué capas usó Genie One en el antes, en el después con esquemas certificados y en el después sin ellos.
+4. If una respuesta solo usó tablas ajenas al laboratorio, then the informe shall contarla aparte.
+5. The informe shall identificar a los usuarios con un número, sin mostrar su correo.
+6. When se retira el escenario después, the laboratorio shall quitar la certificación de los esquemas.
+7. The guía shall indicar el orden de las rondas y el nombre de canal de cada caso.

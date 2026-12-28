@@ -19,5 +19,5 @@
     }
   },
   "ready_for_implementation": true,
-  "notas": "El responsable aprobó las tres fases el 25 de diciembre de 2026 (hora de Costa Rica), después de integrar la implementación."
+  "notas": "El responsable aprobó las tres fases el 25 de diciembre de 2026 (hora de Costa Rica), después de integrar la implementación. El requisito 10 (issue 24) lo pidió el 26 de diciembre de 2026 y su redacción se revisa en el pull request."
 }

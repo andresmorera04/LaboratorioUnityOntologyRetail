@@ -19,6 +19,7 @@ RUTA_ETIQUETAS = "/api/2.1/tag-policies"
 RUTA_ASIGNACION_UC = "/api/2.1/unity-catalog/entity-tag-assignments"
 RUTA_ASIGNACION_WS = "/api/2.0/entity-tag-assignments"
 CERTIFICACION = "system.certification_status"
+ESQUEMAS_CERTIFICABLES = ("semantica", "plata", "oro")
 FUNCIONES = ("crecimiento_ventas_comparables", "clientes_activos")
 
 
@@ -94,7 +95,7 @@ def _ruta_etiqueta(ruta: str, tipo: str, objeto: str, clave: str) -> str:
 
 
 def etiquetar(api: Api, tipo: str, objeto: str, clave: str, valor: str | None = None) -> None:
-    """Etiqueta un objeto de Unity Catalog (tables, functions) o del workspace (dashboards, geniespaces)."""
+    """Etiqueta un objeto de Unity Catalog (schemas, tables, functions) o del workspace (dashboards, geniespaces)."""
     es_workspace = tipo in ("dashboards", "geniespaces")
     ruta = RUTA_ASIGNACION_WS if es_workspace else RUTA_ASIGNACION_UC
     cuerpo = {"entity_type": tipo, "entity_id" if es_workspace else "entity_name": objeto, "tag_key": clave}
@@ -320,6 +321,15 @@ def certificar(api: Api, lab: Laboratorio, resultado: Resultado, tablero: str | 
                 resultado, f"Añadir {tipo}/{objeto} al dominio principal",
                 lambda t=tipo, o=objeto: etiquetar(api, t, o, principal["tag_key"]),
             )
+
+
+def certificar_esquemas(api: Api, lab: Laboratorio, certificado: bool) -> None:
+    """Certifica los esquemas semantica, plata y oro, o les quita la certificación. No toca los demás activos."""
+    for esquema in ESQUEMAS_CERTIFICABLES:
+        if certificado:
+            etiquetar(api, "schemas", lab.esquema(esquema), CERTIFICACION, "certified")
+        else:
+            quitar_etiqueta(api, "schemas", lab.esquema(esquema), CERTIFICACION)
 
 
 def documento_para_importar(lab: Laboratorio, raiz: Path = RAIZ) -> str:

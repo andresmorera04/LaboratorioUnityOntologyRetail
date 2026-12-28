@@ -90,7 +90,22 @@ ORDER BY ALL
 1. Suba el archivo completado al volumen `bronce.archivos`, con el nombre `respuestas.csv`.
 2. Ejecute `09_evaluar`.
 
-## 6. Restablecer
+## 6. Medir el aporte de certificar los esquemas
+
+Siga el orden de rondas de la [guía de negocio](guia_negocio.md). El notebook `10_certificacion_esquemas` tiene tres acciones:
+
+| Acción | Qué hace |
+|---|---|
+| `comparar` | Muestra las capas que usó Genie One y los aciertos en cada caso. No modifica nada |
+| `certificar` | Certifica los esquemas `semantica`, `plata` y `oro` |
+| `quitar` | Les quita la certificación. No toca las metric views ni los demás activos |
+
+- **Certificación desde la interfaz**: también sirve, porque el notebook lee la hora de cada cambio en la auditoría.
+- **Permisos para comparar**: `SELECT` sobre `system.access.audit` y `system.query.history`. En Azure y AWS los concede un [administrador](https://docs.databricks.com/aws/en/admin/system-tables/). Sin ellos, el notebook solo compara los aciertos.
+- **Retraso**: las tablas de sistema no se actualizan al instante. Espere unos minutos tras la última pregunta.
+- **Permisos de quien pregunta**: además de leer el catálogo, necesita `EXECUTE` para las dos funciones oficiales, que resuelven P04 y P08: ``GRANT EXECUTE ON CATALOG <catálogo> TO `<grupo>` ``.
+
+## 7. Restablecer
 
 Use `99_restablecer`. Puede retirar solo el escenario después o todo el laboratorio. Pide escribir el nombre del catálogo para confirmar, y no se puede deshacer.
 

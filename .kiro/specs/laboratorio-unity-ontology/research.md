@@ -31,3 +31,20 @@ Consulta realizada el 26 de diciembre de 2026 sobre fuentes oficiales o de la in
 | Ventas comparables | Excluyen tiendas con menos de 13 meses abiertas y tiendas cerradas. | [Target, informe anual 2025](https://corporate.target.com/investors/annual/2025-annual-report/10-k-report/10-k-part-ii/item-7-management-s-discussion-and-analysis-of-financial-condition-and-results-of-operations) |
 | Calendario 4-5-4 | Trimestres de 4, 5 y 4 semanas para comparar periodos equivalentes. | [NRF](https://nrf.com/resources/4-5-4-calendar) |
 | Rotación, GMROI, conversión, ticket promedio, venta por superficie | Costo de ventas entre inventario promedio, margen bruto entre inventario promedio, ventas entre visitantes, ingresos entre transacciones, ventas netas entre superficie. | [NetSuite](https://www.netsuite.com/portal/resource/articles/financial-management/retail-kpis.shtml) |
+
+## Aporte de certificar los esquemas
+
+Medido en Free Edition el 27 de diciembre de 2026 con el requisito 10. Las tres rondas las hizo el mismo usuario, y las metric views estuvieron certificadas en todas.
+
+| Caso | Rondas | Aciertos | Respuestas basadas en `semantica` |
+|---|---|---|---|
+| Con `semantica`, `plata` y `oro` certificados | 2 | 32 de 32 | 32 de 32 |
+| Sin esos esquemas certificados | 1 | 16 de 16 | 16 de 16 |
+
+**Conclusión**: con las metric views certificadas y las pages publicadas, certificar además los esquemas no cambió los aciertos ni las capas usadas. El job del después sigue sin certificarlos.
+
+**Límites**
+- Los aciertos ya estaban en el máximo, así que una mejora no se podía observar. Solo se habría visto un empeoramiento al quitar la certificación.
+- La primera pregunta sin certificación se hizo 42 segundos después de quitarla. La documentación no indica cuánto tarda Genie One en reflejarlo. La última se hizo unos 44 minutos después.
+- Hubo una sola ronda sin certificación, con 16 preguntas y un solo usuario.
+- No se midió el efecto de certificar esquemas sin metric views certificadas.
