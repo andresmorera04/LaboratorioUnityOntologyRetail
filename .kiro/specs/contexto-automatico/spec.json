@@ -1,0 +1,23 @@
+{
+  "feature_name": "contexto-automatico",
+  "created_at": "2026-12-28T00:47:35Z",
+  "updated_at": "2026-12-28T04:43:36Z",
+  "language": "es",
+  "phase": "tasks-generated",
+  "approvals": {
+    "requirements": {
+      "generated": true,
+      "approved": true
+    },
+    "design": {
+      "generated": true,
+      "approved": true
+    },
+    "tasks": {
+      "generated": true,
+      "approved": true
+    }
+  },
+  "ready_for_implementation": true,
+  "notas": "El responsable aprobó las tres fases y la integración del pull request 31 el 27 de diciembre de 2026 (hora de Costa Rica), después de preparada la implementación."
+}

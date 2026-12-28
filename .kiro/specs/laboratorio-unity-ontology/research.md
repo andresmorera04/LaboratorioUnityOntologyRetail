@@ -41,7 +41,7 @@ Medido en Free Edition el 27 de diciembre de 2026 con el requisito 10. Las tres 
 | Con `semantica`, `plata` y `oro` certificados | 2 | 32 de 32 | 32 de 32 |
 | Sin esos esquemas certificados | 1 | 16 de 16 | 16 de 16 |
 
-**Conclusión**: con las metric views certificadas y las pages publicadas, certificar además los esquemas no cambió los aciertos ni las capas usadas. El job del después sigue sin certificarlos.
+**Conclusión**: con las metric views certificadas y las pages publicadas, certificar además los esquemas no cambió los aciertos ni las capas usadas. Desde el issue 30, el job los certifica de forma automática porque así lo pidió el responsable, no porque mejore los aciertos.
 
 **Límites**
 - Los aciertos ya estaban en el máximo, así que una mejora no se podía observar. Solo se habría visto un empeoramiento al quitar la certificación.

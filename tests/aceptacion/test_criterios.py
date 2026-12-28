@@ -310,7 +310,11 @@ def test_sin_descargas_ni_credenciales():
 def test_la_certificacion_de_esquemas_se_activa_y_se_quita_aparte(lab):
     api = ApiSimulada()
     ontologia.certificar(api, lab, ontologia.Resultado(), None, None)
-    assert api.cuantas("POST", "entity-tag") and "schemas" not in str(api.llamadas)
+    completos = {(r["entity_type"], r["entity_name"]) for r in api.recursos.values() if "entity_name" in r}
+    ontologia.certificar_esquemas(api, lab, certificado=False)
+    restantes = {(r["entity_type"], r["entity_name"]) for r in api.recursos.values() if "entity_name" in r}
+    assert completos - restantes == {("schemas", lab.esquema(e)) for e in ontologia.ESQUEMAS_CERTIFICABLES}
+    assert restantes
     notebook = (RAIZ / "notebooks/10_certificacion_esquemas.py").read_text("utf-8")
     assert "certificar_esquemas" in notebook and "certificar_esquemas" in (
         RAIZ / "src/lab_retail/restablecer.py"

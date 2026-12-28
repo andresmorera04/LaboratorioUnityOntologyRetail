@@ -43,7 +43,7 @@ Free Edition tiene una [cuota diaria de cómputo](https://docs.databricks.com/aw
 
 | Tarea | Qué hace |
 |---|---|
-| `preparar` | Crea catálogo, esquemas y volumen, y comprueba si las API de dominios y pages responden |
+| `preparar` | Crea catálogo, esquemas y volumen, se detiene si quedan etiquetas de un después anterior y comprueba si las API de dominios y pages responden |
 | `bronce_maestros`, `bronce_ventas`, `bronce_operacion` | Generan los datos de origen |
 | `plata` | Quita duplicados y normaliza |
 | `oro` | Publica dimensiones y hechos, y ejecuta los controles de calidad |
@@ -61,7 +61,7 @@ Cuando la primera ronda esté anotada, repita el paso 3 con la acción `ejecutar
 |---|---|
 | `capa_semantica` | Crea tres metric views y dos funciones, y documenta oro |
 | `agente_y_tablero` | Crea el Genie Agent y el tablero oficial |
-| `ontologia` | Publica cinco dominios y 18 pages, asigna a cada activo la etiqueta de sus dominios y certifica los oficiales |
+| `ontologia` | Publica cinco dominios y 18 pages, asigna a cada activo la etiqueta de sus dominios, certifica los esquemas `semantica`, `plata` y `oro` y los activos oficiales, y comprueba el resultado |
 | `validar` | Compara las metric views con un cálculo independiente |
 
 Abra la salida de `ontologia`. Si la API rechazó algún paso, encontrará la lista de pendientes y un archivo para importar las pages desde la interfaz.
@@ -84,6 +84,14 @@ ORDER BY ALL
 - **Permisos**: si no es propietario de las tablas, necesita [`APPLY TAG`](https://docs.databricks.com/aws/en/database-objects/tags) sobre ellas y `ASSIGN` sobre las etiquetas.
 - **Laboratorio ya desplegado**: actualice la carpeta con **Pull** y ejecute solo `07_ontologia` con el mismo catálogo. No modifica los datos.
 - **Tabla nueva**: añádala a `ontologia/dominios.yaml`. Las pruebas fallan si falta.
+
+### Certificación automática
+
+El job certifica los esquemas `semantica`, `plata` y `oro`, las metric views, las funciones, el Genie Agent y el tablero oficial. No hay que hacerlo a mano.
+
+- **Permisos en Azure y AWS**: [`ASSIGN` sobre `system.certification_status`](https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data). Si no es propietario del catálogo, necesita también `APPLY TAG`, `USE CATALOG` y `USE SCHEMA`.
+- **Comprobación**: al final de `ontologia`, el notebook lee el catálogo y nombra cada activo al que le falte un dominio o la certificación. Revíselo antes de empezar las preguntas.
+- **Catálogo sin certificar**: es intencionado. Señalaría como oficiales también `bronce` y `heredado`.
 
 ## 5. Evaluar
 
@@ -116,7 +124,7 @@ Lo que Genie One aprendió de consultas anteriores [no se edita directamente](ht
 - El repositorio contiene las reglas de negocio en `ontologia/` y en `docs/`. Si el workspace indexa archivos para Genie One, el antes podría verse influido. Compruébelo en las citas. En Azure o AWS, haga las preguntas con un usuario sin acceso a la carpeta del repositorio.
 - Los jobs usan los notebooks de la carpeta del workspace. Tras actualizarla con **Pull**, no hace falta volver a crearlos. Si mueve la carpeta, ejecute otra vez `ejecutar_laboratorio`.
 - La documentación nombra los subdominios como `Padre/Hijo`, pero la de etiquetas gobernadas indica que no se admite la barra. En Free Edition la barra funcionó. Si otro workspace la rechaza, el código usa un nombre sin barra.
-- Los jobs guardan el perfil elegido al crearlos. Ejecutar de nuevo el job del antes con otro perfil reemplaza los datos.
+- Los jobs guardan el perfil elegido al crearlos. Ejecutar de nuevo el job del antes con otro perfil reemplaza los datos. Si el escenario después sigue activo, el job se detiene: retírelo primero con `99_restablecer`.
 
 ## Desarrollo y pruebas
 

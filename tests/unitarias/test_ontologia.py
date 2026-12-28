@@ -142,3 +142,35 @@ def test_certificar_esquemas_y_quitarla_no_toca_otros_activos(lab):
         ("DELETE", f"{o.RUTA_ASIGNACION_UC}/schemas/{lab.esquema(e)}/tags/{o.CERTIFICACION}")
         for e in ("semantica", "plata", "oro")
     }
+
+
+def _publicar_y_certificar(api, lab):
+    resultado = o.publicar(api, lab, "metastore")
+    o.certificar(api, lab, resultado, "tablero", "agente")
+    return resultado
+
+
+def test_comprobar_no_encuentra_faltantes_si_todo_se_publico(lab):
+    api = ApiSimulada()
+    assert o.comprobar(api, lab, _publicar_y_certificar(api, lab)) == []
+
+
+def test_comprobar_nombra_el_activo_y_lo_que_falta(lab):
+    api = ApiSimulada()
+    resultado = _publicar_y_certificar(api, lab)
+    o.quitar_etiqueta(api, "tables", lab.tabla("oro", "dim_cliente"), "Andina Retail/Clientes")
+    o.quitar_etiqueta(api, "schemas", lab.esquema("plata"), o.CERTIFICACION)
+    o.etiquetar(api, "tables", lab.tabla("semantica", "mv_ventas"), o.CERTIFICACION, "deprecated")
+    assert sorted(o.comprobar(api, lab, resultado)) == [
+        "oro.dim_cliente: falta el dominio Andina Retail/Clientes",
+        "plata: falta la certificación",
+        "semantica.mv_ventas: falta la certificación",
+    ]
+
+
+def test_un_esquema_que_no_se_puede_certificar_queda_pendiente(lab):
+    api = ApiSimulada({"entity-tag-assignments .*'schemas'.*plata": ErrorSimulado("PERMISSION_DENIED", "sin ASSIGN")})
+    resultado = _publicar_y_certificar(api, lab)
+    assert len(resultado.pendientes) == 1
+    assert "esquema plata" in resultado.pendientes[0] and "PERMISSION_DENIED" in resultado.pendientes[0]
+    assert o.comprobar(api, lab, resultado) == ["plata: falta la certificación"]

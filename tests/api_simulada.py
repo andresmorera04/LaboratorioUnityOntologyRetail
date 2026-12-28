@@ -46,7 +46,17 @@ class ApiSimulada:
             self.recursos.pop(f"{base}/{cuerpo['job_id']}")
         return {"run_id": 1} if accion == "run-now" else {}
 
+    def _asignar(self, ruta, cuerpo):
+        objeto = cuerpo.get("entity_name", cuerpo.get("entity_id"))
+        clave = f"{ruta}/{cuerpo['entity_type']}/{objeto}/tags/{cuerpo['tag_key'].replace('/', '%2F')}"
+        if clave in self.recursos:
+            raise ErrorSimulado("ALREADY_EXISTS")
+        self.recursos[clave] = dict(cuerpo)
+        return self.recursos[clave]
+
     def _crear(self, ruta, cuerpo, consulta):
+        if ruta.endswith("/entity-tag-assignments"):
+            return self._asignar(ruta, cuerpo)
         self._siguiente += 1
         identificador = f"{self._siguiente:032x}"
         recurso = {**cuerpo, "dashboard_id": identificador, "space_id": identificador, "job_id": identificador}
