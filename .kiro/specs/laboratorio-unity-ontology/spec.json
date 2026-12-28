@@ -1,7 +1,7 @@
 {
   "feature_name": "laboratorio-unity-ontology",
   "created_at": "2026-12-26T00:15:00Z",
-  "updated_at": "2026-12-26T02:51:54Z",
+  "updated_at": "2026-12-28T04:43:36Z",
   "language": "es",
   "phase": "tasks-generated",
   "approvals": {
@@ -19,5 +19,5 @@
     }
   },
   "ready_for_implementation": true,
-  "notas": "El responsable aprobó las tres fases el 25 de diciembre de 2026 (hora de Costa Rica), después de integrar la implementación. El requisito 10 (issue 24) lo pidió el 26 de diciembre de 2026 y su redacción se revisa en el pull request."
+  "notas": "El responsable aprobó las tres fases el 25 de diciembre de 2026 (hora de Costa Rica), después de integrar la implementación. El requisito 10 (issue 24) lo pidió el 26 de diciembre de 2026 y aprobó el pull request 25 el 27 de diciembre de 2026."
 }

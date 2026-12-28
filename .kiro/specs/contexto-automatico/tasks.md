@@ -15,5 +15,5 @@ Corresponde al issue 30 y a la rama `feature/contexto-automatico`.
   - Los permisos y la certificación automática están descritos
   - _Requirements: 4.2_
 - [ ] 5. Ejecución completa en un catálogo nuevo
-  - Los dos jobs terminan y la comprobación no encuentra faltantes. Se hace después de la ronda final de preguntas
+  - Los dos jobs terminan y la comprobación no encuentra faltantes. Se hace después de la ronda final de preguntas, y se sigue en el issue 21
   - _Requirements: 1.1, 2.1, 3.1_
