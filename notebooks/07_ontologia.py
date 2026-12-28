@@ -2,7 +2,8 @@
 # MAGIC %md
 # MAGIC # 07. Dominios, pages y certificación
 # MAGIC Publica en Unity Ontology el contenido de la carpeta `ontologia/`, asigna a cada activo de `plata`, `oro` y `semantica`
-# MAGIC la etiqueta de sus dominios y certifica los activos oficiales.
+# MAGIC la etiqueta de sus dominios y certifica esos tres esquemas y los activos oficiales. Al final lee el catálogo y nombra lo
+# MAGIC que falte.
 # MAGIC
 # MAGIC Si el workspace no permite algún paso por API, el notebook lo lista al final con las instrucciones para completarlo
 # MAGIC desde la interfaz.
@@ -36,6 +37,16 @@ for activo, etiquetas in sorted(resultado.etiquetas.items()):
 
 # COMMAND ----------
 
+faltantes = ontologia.comprobar(api, lab, resultado)
+if faltantes:
+    print("El catálogo no muestra todavía:")
+    for falta in faltantes:
+        print(f"- {falta}")
+else:
+    print("Comprobado en el catálogo: no falta ningún dominio ni certificación.")
+
+# COMMAND ----------
+
 if resultado.pendientes:
     ruta = f"{lab.ruta_archivos}/pages_para_importar.md"
     with open(ruta, "w", encoding="utf-8") as archivo:
@@ -48,8 +59,8 @@ if resultado.pendientes:
         "1. Pulse Create para crear y publicar el dominio Andina Retail y sus subdominios.\n"
         f"2. Descargue {ruta} y cárguelo con Import knowledge.\n"
         "3. Revise los borradores de pages y publíquelos.\n"
-        "4. En cada activo oficial, use Assign certification.\n"
+        "4. En cada activo oficial y en los esquemas semantica, plata y oro, use Assign certification.\n"
         "5. En cada dominio, use Add to Domain para añadir los activos de la lista que falten."
     )
 else:
-    print("Todo quedó publicado y certificado por API.")
+    print("No quedó ningún paso pendiente.")

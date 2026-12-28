@@ -19,6 +19,7 @@ from lab_retail import entorno
 
 lab = entorno.iniciar(dbutils)
 entorno.preparar(spark, lab)
+entorno.exigir_sin_contexto(spark, lab)
 print(f"Catálogo listo: {lab.catalogo}. Perfil: {lab.perfil}")
 
 # COMMAND ----------

@@ -100,7 +100,7 @@ Puede ver las reglas publicadas en **Discover**, dentro del dominio **Andina Ret
 
 ## Parte 4. ¿Aporta certificar los esquemas?
 
-El job del después certifica las metric views, pero no los esquemas que contienen las tablas. Esta parte mide si certificar también `semantica`, `plata` y `oro` cambia las respuestas. Es opcional y sustituye a las tres rondas de la parte 3.
+El job del después certifica las metric views y también los esquemas `semantica`, `plata` y `oro`. Esta parte mide si certificar los esquemas cambia las respuestas. Es opcional y sustituye a las tres rondas de la parte 3.
 
 | Orden | Esquemas certificados | Columna `canal` | Columna `ronda` |
 |---|---|---|---|
@@ -109,7 +109,7 @@ El job del después certifica las metric views, pero no los esquemas que contien
 | 3 | No | `Genie One sin esquemas` | 2 |
 | 4 | Sí | `Genie One` | 2 |
 
-1. Antes de los pasos 1, 2 y 4, pida a la persona técnica que cambie la certificación con el notebook `10_certificacion_esquemas`.
+1. Antes de los pasos 2 y 4, pida a la persona técnica que cambie la certificación con el notebook `10_certificacion_esquemas`.
 2. Espere al menos una hora después de cada cambio. La documentación no indica cuánto tarda Genie One en tenerlo en cuenta.
 3. Haga las 16 preguntas en cada paso y anótelas con el escenario `despues`.
 

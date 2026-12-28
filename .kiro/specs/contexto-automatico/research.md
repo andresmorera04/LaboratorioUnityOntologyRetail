@@ -22,6 +22,10 @@ La [documentación de `SET TAG`](https://docs.databricks.com/aws/en/sql/language
 
 `ASSIGN` sobre `system.certification_status`. Además, ser propietario del objeto, o tener `APPLY TAG`, `USE CATALOG` y `USE SCHEMA`.
 
+## Comprobación en Free Edition
+
+Ejecutada solo en lectura sobre el catálogo del laboratorio, con los esquemas sin certificar en ese momento. La comprobación encontró los 26 activos con sus dominios y nombró los tres esquemas como lo único pendiente. El control del antes detectó los restos del después.
+
 ## Sin comprobar
 
 Azure y AWS. La certificación es la misma etiqueta y la API es la misma, pero allí los permisos los concede un administrador.

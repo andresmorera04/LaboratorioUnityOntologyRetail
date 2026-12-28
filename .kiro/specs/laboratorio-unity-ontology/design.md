@@ -137,7 +137,7 @@ ontologia/paginas/     # Una page por archivo Markdown
 
 ### Aporte de certificar los esquemas
 
-El job del después no certifica esquemas. Ese es el caso base ("sin esquemas"), y la certificación se activa o se quita aparte, con `10_certificacion_esquemas`.
+El job del después certifica los esquemas desde el issue 30 (`contexto-automatico`). El caso "sin esquemas" se obtiene quitando la certificación con `10_certificacion_esquemas`.
 
 - **Orden de las rondas**: con, sin, sin, con. Así lo que Genie One aprende con el uso se reparte entre los dos casos.
 - **Mismo usuario** en las cuatro rondas. En el antes, el administrador recibió respuestas basadas en tablas de otros laboratorios.

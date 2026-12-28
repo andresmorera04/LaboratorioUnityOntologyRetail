@@ -287,9 +287,14 @@ def publicar(api: Api, lab: Laboratorio, metastore: str, raiz: Path = RAIZ) -> R
 
 
 def certificar(api: Api, lab: Laboratorio, resultado: Resultado, tablero: str | None, agente: str | None) -> None:
-    """Certifica los activos oficiales y marca como obsoletas las vistas y el tablero heredados."""
+    """Certifica los esquemas y activos oficiales, y marca como obsoletas las vistas y el tablero heredados."""
     from lab_retail import heredado, semantica, tableros
 
+    for esquema in ESQUEMAS_CERTIFICABLES:
+        intentar(
+            resultado, f"Certificar el esquema {esquema}",
+            lambda e=esquema: etiquetar(api, "schemas", lab.esquema(e), CERTIFICACION, "certified"),
+        )
     oficiales = [*semantica.metric_views(lab), *FUNCIONES]
     for activo in oficiales:
         intentar(
@@ -330,6 +335,34 @@ def certificar_esquemas(api: Api, lab: Laboratorio, certificado: bool) -> None:
             etiquetar(api, "schemas", lab.esquema(esquema), CERTIFICACION, "certified")
         else:
             quitar_etiqueta(api, "schemas", lab.esquema(esquema), CERTIFICACION)
+
+
+def _etiquetas_actuales(api: Api, tipo: str, objeto: str) -> dict[str, str | None]:
+    asignaciones = api.listar(f"{RUTA_ASIGNACION_UC}/{tipo}/{objeto}/tags", "tag_assignments")
+    return {a["tag_key"]: a.get("tag_value") for a in asignaciones}
+
+
+def comprobar(api: Api, lab: Laboratorio, resultado: Resultado, raiz: Path = RAIZ) -> list[str]:
+    """Lee las etiquetas del catálogo y devuelve lo que falta en los esquemas y activos oficiales."""
+    esperados: dict[str, list[str]] = {}
+    for dominio in leer_dominios(raiz):
+        publicado = resultado.dominios.get(dominio.clave)
+        for activo in dominio.activos:
+            esperados.setdefault(activo, []).append(publicado["tag_key"] if publicado else dominio.nombre)
+    objetos = {e: ("schemas", lab.esquema(e)) for e in ESQUEMAS_CERTIFICABLES}
+    objetos |= {activo: _objeto(lab, activo) for activo in esperados}
+    faltantes = []
+    for nombre, (tipo, objeto) in objetos.items():
+        try:
+            actuales = _etiquetas_actuales(api, tipo, objeto)
+        except Exception as error:
+            faltantes.append(f"{nombre}: no se pudieron leer sus etiquetas ({codigo_error(error) or error})")
+            continue
+        faltantes += [f"{nombre}: falta el dominio {e}" for e in esperados.get(nombre, []) if e not in actuales]
+        certificable = tipo == "schemas" or nombre.startswith("semantica.")
+        if certificable and actuales.get(CERTIFICACION) != "certified":
+            faltantes.append(f"{nombre}: falta la certificación")
+    return faltantes
 
 
 def documento_para_importar(lab: Laboratorio, raiz: Path = RAIZ) -> str:
