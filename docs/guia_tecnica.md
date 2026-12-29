@@ -124,6 +124,7 @@ Lo que Genie One aprendió de consultas anteriores [no se edita directamente](ht
 - El repositorio contiene las reglas de negocio en `ontologia/` y en `docs/`. Si el workspace indexa archivos para Genie One, el antes podría verse influido. Compruébelo en las citas. En Azure o AWS, haga las preguntas con un usuario sin acceso a la carpeta del repositorio.
 - Los jobs usan los notebooks de la carpeta del workspace. Tras actualizarla con **Pull**, no hace falta volver a crearlos. Si mueve la carpeta, ejecute otra vez `ejecutar_laboratorio`.
 - La documentación nombra los subdominios como `Padre/Hijo`, pero la de etiquetas gobernadas indica que no se admite la barra. En Free Edition la barra funcionó. Si otro workspace la rechaza, el código usa un nombre sin barra.
+- Use un solo laboratorio por workspace. Los jobs, los tableros, el Genie Agent y los dominios se buscan por su nombre, así que un segundo despliegue con otro catálogo reemplazaría los del primero.
 - Los jobs guardan el perfil elegido al crearlos. Ejecutar de nuevo el job del antes con otro perfil reemplaza los datos. Si el escenario después sigue activo, el job se detiene: retírelo primero con `99_restablecer`.
 
 ## Desarrollo y pruebas
