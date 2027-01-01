@@ -1,4 +1,5 @@
-"""Jobs del laboratorio. Hay uno por escenario, porque entre ambos una persona debe registrar sus preguntas.
+"""Jobs del laboratorio. Hay uno por escenario, porque entre ambos una persona debe registrar sus preguntas, y otro para
+exportar la ontología, que no forma parte de la comparación.
 
 Las tareas son notebooks sin clúster definido, así que se ejecutan en cómputo serverless.
 """
@@ -9,6 +10,7 @@ from lab_retail.configuracion import Laboratorio
 RUTA = "/api/2.2/jobs"
 ANTES = "Laboratorio retail 1: escenario antes"
 DESPUES = "Laboratorio retail 2: escenario después"
+EXPORTAR = "Laboratorio retail 3: exportar ontología"
 # Una carga interrumpida continúa en el primer mes pendiente, por lo que reintentar es seguro.
 REINTENTOS_DE_CARGA = 2
 
@@ -23,7 +25,7 @@ def _tarea(clave: str, notebook: str, depende: tuple[str, ...] = (), reintentos:
 
 
 def definiciones(lab: Laboratorio, carpeta: str, warehouse: str = "") -> dict[str, dict]:
-    """Configuración de los dos jobs. `carpeta` es la ruta de `notebooks/` en el workspace."""
+    """Configuración de los tres jobs. `carpeta` es la ruta de `notebooks/` en el workspace."""
 
     def tarea(clave, notebook, *args, **kwargs):
         return _tarea(clave, f"{carpeta}/{notebook}", *args, **kwargs)
@@ -45,6 +47,7 @@ def definiciones(lab: Laboratorio, carpeta: str, warehouse: str = "") -> dict[st
             tarea("ontologia", "07_ontologia", ("agente_y_tablero",)),
             tarea("validar", "08_validar_despues", ("capa_semantica",)),
         ],
+        EXPORTAR: [tarea("exportar_ontologia", "11_exportar_ontologia")],
     }
     parametros = {"catalogo": lab.catalogo, "perfil": lab.nombre_perfil, "warehouse_id": warehouse}
     return {

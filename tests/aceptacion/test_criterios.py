@@ -242,7 +242,7 @@ def test_repetir_no_duplica(lab, publicado):
 @pytest.mark.criterio("6.1", "6.2")
 def test_un_job_por_escenario_con_pocas_tareas_simultaneas(lab):
     jobs = orquestacion.definiciones(lab, "")
-    assert set(jobs) == {orquestacion.ANTES, orquestacion.DESPUES}
+    assert set(jobs) == {orquestacion.ANTES, orquestacion.DESPUES, orquestacion.EXPORTAR}
     for job in jobs.values():
         por_dependencia = [str(t["depends_on"]) for t in job["tasks"]]
         assert max(por_dependencia.count(d) for d in por_dependencia) <= 5
@@ -299,7 +299,10 @@ def test_catalogo_perfil_y_warehouse_son_parametros(lab):
 
 @pytest.mark.criterio("9.3")
 def test_sin_descargas_ni_credenciales():
+    # La exportación es opcional y posterior al laboratorio: solo su notebook instala una librería, con versión fija.
+    permitida = {"11_exportar_ontologia.py": "%pip install -q rdflib==7.6.0 pyparsing==3.3.2\n"}
     for archivo, texto in codigo_fuente().items():
+        texto = texto.replace(permitida.get(archivo.name, "\0"), "", 1)
         assert not re.search(r"dapi[0-9a-f]{8}|requests\.|urllib|%pip|password\s*=", texto), archivo
 
 

@@ -96,7 +96,7 @@ def retirar_todo(spark: SparkSession, api: Api, lab: Laboratorio) -> list[str]:
     intentar(resultado, "Eliminar el Genie Agent", lambda: _eliminar_agente(api))
     for nombre in (tableros.NOMBRE_OFICIAL, tableros.NOMBRE_HEREDADO):
         intentar(resultado, f"Eliminar el tablero {nombre}", lambda n=nombre: _eliminar_tablero(api, n))
-    for nombre in (orquestacion.ANTES, orquestacion.DESPUES):
+    for nombre in (orquestacion.ANTES, orquestacion.DESPUES, orquestacion.EXPORTAR):
         intentar(resultado, f"Eliminar el job {nombre}", lambda n=nombre: orquestacion.eliminar(api, n))
     for esquema in reversed(ESQUEMAS):
         intentar(resultado, f"Eliminar el esquema {esquema}", lambda e=esquema: _eliminar_esquema(spark, lab, e))
