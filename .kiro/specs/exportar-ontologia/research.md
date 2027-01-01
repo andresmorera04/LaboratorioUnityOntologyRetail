@@ -27,9 +27,9 @@ El notebook 11 se ejecutó desde la rama, con los parámetros del job, sobre la 
 | Razonador OWL RL | Sin inconsistencias |
 | Datos personales | No aparece ningún correo |
 
-La primera ejecución descubrió dos errores que las pruebas locales no detectan, ya corregidos:
+La primera ejecución descubrió dos errores que las pruebas locales no detectaban, ya corregidos:
 
-- `constraint_schema` es ambiguo en Databricks tras un `JOIN ... USING`. Ahora se indica de qué tabla procede.
+- `constraint_schema` es ambiguo en Databricks tras un `JOIN ... USING`. Ahora se indica de qué tabla procede. Una prueba integral ejecuta ahora esas consultas en Spark y falla con el mismo error si se repite.
 - Databricks trae una versión de `pyparsing` que no incluye `DelimitedList`, y SPARQL la necesita. El notebook fija la versión 3.3.2 y reinicia Python.
 
 El importador del prototipo abierto de Unity Catalog se ejecutó a mano sobre el `.ttl`. Reconoció los 121 elementos que su formato admite: 18 pages, 13 clases, 80 propiedades y 10 relaciones. Omite indicadores, dimensiones, funciones y certificación, porque no forman parte de su vocabulario. No se comprobó contra un servidor. No está en la suite automática, porque es un prototipo sin paquete publicado.
