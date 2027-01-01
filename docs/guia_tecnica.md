@@ -133,6 +133,8 @@ El notebook `11_exportar_ontologia` guarda en OWL 2 la ontología publicada, par
 - **Relación entre pages y activos**: la API no permite listar los enlaces de una page. Se obtiene de los activos que nombra su texto.
 - **Qué no se exporta**: borradores, datos de negocio, identificadores de personas y lo que Genie One aprende por su cuenta.
 
+Para probar la exportación en el workspace, abra `12_probar_exportacion`, indique el catálogo y ejecute todo. Corre las pruebas de la exportación con `pytest` y compara el archivo con la ontología publicada. No modifica nada, y si algo falla termina con error y nombra la prueba. Necesita los mismos permisos de lectura que la exportación.
+
 ## 8. Restablecer
 
 Use `99_restablecer`. Puede retirar solo el escenario después o todo el laboratorio. Pide escribir el nombre del catálogo para confirmar, y no se puede deshacer.
@@ -163,5 +165,6 @@ Requiere Java 17 o 21. Las pruebas usan Spark y Delta en local.
 | `tests/funcionales` | Generación y carga de datos |
 | `tests/integrales` | El medallón completo y las metric views frente a la referencia |
 | `tests/aceptacion` | Los criterios de aceptación de la especificación, citados por número |
+| `tests_databricks` | La exportación frente a la ontología publicada. Solo corre en Databricks, con el notebook `12_probar_exportacion` |
 
 El tablero de GitHub se actualiza con `.github/workflows/sincronizar-proyecto.yml`, que necesita el secreto `PROYECTO_TOKEN`.

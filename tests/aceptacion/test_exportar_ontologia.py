@@ -105,9 +105,9 @@ def test_un_fallo_detiene_el_notebook_y_nombra_la_prueba(tmp_path):
     )
     with pytest.raises(RuntimeError, match="test_rota"):
         ejecucion.ejecutar(tmp_path, "catalogo", {"Ejemplo": ("test_ejemplo.py",)})
-    (tmp_path / "test_ejemplo.py").write_text("import no_existe\n", encoding="utf-8")
+    (tmp_path / "test_sin_cargar.py").write_text("import no_existe\n", encoding="utf-8")
     with pytest.raises(RuntimeError, match="no_existe"):
-        ejecucion.ejecutar(tmp_path, "catalogo", {"Ejemplo": ("test_ejemplo.py",)})
+        ejecucion.ejecutar(tmp_path, "catalogo", {"Ejemplo": ("test_sin_cargar.py",)})
 
 
 @pytest.mark.criterio("exportar-ontologia 5.3")
@@ -126,7 +126,11 @@ def test_las_pruebas_no_forman_parte_de_los_jobs(lab):
 @pytest.mark.criterio("exportar-ontologia 4.5")
 def test_la_guia_explica_como_exportar():
     guia = _leer("docs/guia_tecnica.md")
-    for texto in ("exportar la ontología", "`CREATE VOLUME`", "PyPI", "`exportaciones`", "no los calcula", "`12_probar_exportacion`"):
+    textos = (
+        "exportar la ontología", "`CREATE VOLUME`", "PyPI", "`exportaciones`", "no los calcula",
+        "`12_probar_exportacion`",
+    )
+    for texto in textos:
         assert texto in guia
 
 

@@ -37,6 +37,8 @@
 | `notebooks/ejecutar_laboratorio.py` | Acción para iniciarlo |
 | `src/lab_retail/restablecer.py` | Elimina el tercer job. El volumen se elimina con su esquema |
 | `pyproject.toml` | `rdflib` y `pyparsing` para las pruebas |
+| `tests_databricks/` | Pruebas contra la ontología publicada y `ejecucion.py`, que las corre junto a las demás |
+| `notebooks/12_probar_exportacion.py` | Ejecuta las pruebas dentro de Databricks |
 | `docs/guia_tecnica.md` | Uso, permisos y límites |
 
 ## Flujo
@@ -87,3 +89,4 @@ flowchart LR
 | 3.3, 4.2, 4.3 | Funcionales: dos exportaciones en carpetas distintas |
 | 3.4 | Aceptación: preguntas en SPARQL sobre el archivo guardado |
 | 4.1, 4.4, 4.5, 4.6 | Aceptación: job, restablecimiento y guía |
+| 5.1 a 5.4 | Aceptación del notebook 12. Las pruebas de `tests_databricks` corren solo en el workspace, así que la suite local no las recoge |
