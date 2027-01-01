@@ -32,7 +32,10 @@ class _Resultados:
             self._anotar_fallo(report)
 
     def _anotar_fallo(self, report):
-        self.fallos.append(f"{report.nodeid}\n{report.longreprtext[-1500:]}")
+        # Spark añade al motivo una traza de Java muy larga: basta con el comienzo.
+        detalle = getattr(report.longrepr, "reprcrash", None)
+        motivo = detalle.message if detalle else report.longreprtext
+        self.fallos.append(f"{report.nodeid}\n{motivo[:800]}")
 
 
 def ejecutar(raiz: str | Path, catalogo: str, pruebas: Mapping[str, tuple[str, ...]] = PRUEBAS) -> dict[str, int]:

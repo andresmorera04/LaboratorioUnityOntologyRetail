@@ -111,6 +111,19 @@ def test_un_fallo_detiene_el_notebook_y_nombra_la_prueba(tmp_path):
 
 
 @pytest.mark.criterio("exportar-ontologia 5.3")
+def test_el_motivo_del_fallo_no_se_pierde_tras_un_detalle_largo(tmp_path):
+    """Los errores de Spark traen una traza de Java muy larga después del motivo."""
+    (tmp_path / "pyproject.toml").write_text("[tool.pytest.ini_options]\n", encoding="utf-8")
+    (tmp_path / "test_largo.py").write_text(
+        "def test_largo():\n    raise ValueError('[AMBIGUOUS_REFERENCE] motivo' + '\\nat org.apache.spark' * 500)\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(RuntimeError, match="AMBIGUOUS_REFERENCE") as error:
+        ejecucion.ejecutar(tmp_path, "catalogo", {"Ejemplo": ("test_largo.py",)})
+    assert len(str(error.value)) < 2000
+
+
+@pytest.mark.criterio("exportar-ontologia 5.3")
 def test_el_resumen_cuenta_las_pruebas_de_cada_nivel(tmp_path):
     (tmp_path / "pyproject.toml").write_text("[tool.pytest.ini_options]\n", encoding="utf-8")
     (tmp_path / "test_bien.py").write_text("def test_a():\n    pass\n\n\ndef test_b():\n    pass\n", "utf-8")
