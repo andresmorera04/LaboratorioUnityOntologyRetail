@@ -299,8 +299,9 @@ def test_catalogo_perfil_y_warehouse_son_parametros(lab):
 
 @pytest.mark.criterio("9.3")
 def test_sin_descargas_ni_credenciales():
-    # La exportación es opcional y posterior al laboratorio: solo su notebook instala una librería, con versión fija.
-    permitida = {"11_exportar_ontologia.py": "%pip install -q rdflib==7.6.0 pyparsing==3.3.2\n"}
+    # La exportación es opcional y posterior al laboratorio: solo su notebook y el de sus pruebas instalan librerías.
+    instala = "%pip install -q rdflib==7.6.0 pyparsing==3.3.2"
+    permitida = {"11_exportar_ontologia.py": f"{instala}\n", "12_probar_exportacion.py": f"{instala} pytest==9.2.0\n"}
     for archivo, texto in codigo_fuente().items():
         texto = texto.replace(permitida.get(archivo.name, "\0"), "", 1)
         assert not re.search(r"dapi[0-9a-f]{8}|requests\.|urllib|%pip|password\s*=", texto), archivo

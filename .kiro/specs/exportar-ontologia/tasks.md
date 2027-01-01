@@ -25,3 +25,10 @@ Corresponde al issue 36 y a la rama `feature/exportar-ontologia`.
 - [x] 5. Ejecución en Free Edition
   - El notebook termina bien con los parámetros del job y el resultado está en `research.md`
   - _Requirements: 1.1, 3.1, 4.1, 4.2_
+- [ ] 6. Pruebas dentro de Databricks
+  - [ ] 6.1 Pruebas integrales contra la ontología publicada
+    - Comparan el archivo con las tablas, llaves, metric views y pages reales, sin modificar nada
+    - _Requirements: 5.1, 5.2_
+  - [ ] 6.2 Notebook que ejecuta las pruebas
+    - Un fallo detiene el notebook y nombra la prueba. El resultado en Free Edition está en `research.md`
+    - _Requirements: 4.6, 5.1, 5.3, 5.4_

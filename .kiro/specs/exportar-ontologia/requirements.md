@@ -53,4 +53,13 @@ El laboratorio publica en Unity Ontology la ontología de Retail. Esta especific
 3. When se repite la exportación, the laboratorio shall conservar las anteriores.
 4. When se restablece el laboratorio completo, the laboratorio shall eliminar también el job y los archivos exportados.
 5. The guía técnica shall explicar cómo exportar, los permisos necesarios y qué hacer sin salida a internet.
-6. The laboratorio shall limitar a este notebook la instalación de `rdflib`, con versión fija. Es la única excepción al criterio 9.3 de `laboratorio-unity-ontology`, que sigue vigente para los escenarios antes y después.
+6. The laboratorio shall limitar la instalación de librerías a este notebook y al de sus pruebas, con versión fija. Es la única excepción al criterio 9.3 de `laboratorio-unity-ontology`, que sigue vigente para los escenarios antes y después.
+
+### Requirement 5: Pruebas dentro de Databricks
+**Objetivo:** Como responsable, quiero ejecutar las pruebas de la exportación en mi workspace, para detectar errores que no aparecen en un entorno local.
+
+#### Criterios de aceptación
+1. The laboratorio shall ofrecer un notebook que ejecute las pruebas unitarias, funcionales y de aceptación de la exportación, y las integrales contra la ontología publicada.
+2. While se ejecutan las pruebas, the laboratorio shall no crear ni modificar objetos del catálogo ni de la ontología.
+3. If una prueba falla, then el notebook shall terminar con error y nombrarla. When todas pasan, the notebook shall mostrar cuántas corresponden a cada nivel.
+4. The laboratorio shall mantener estas pruebas fuera de los jobs.
