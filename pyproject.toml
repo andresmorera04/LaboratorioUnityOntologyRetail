@@ -10,6 +10,8 @@ pruebas = [
     "pyspark==4.3.0",
     "delta-spark==4.5.0",
     "databricks-sdk>=0.67",
+    "rdflib==7.6.0",
+    "pyparsing==3.3.2",
     "pytest>=8",
     "pytest-xdist>=3.6",
     "ruff>=0.8",

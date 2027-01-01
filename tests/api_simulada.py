@@ -32,6 +32,8 @@ class ApiSimulada:
             return self.recursos[ruta]
         if metodo == "DELETE":
             self.recursos.pop(ruta, None)
+        if metodo == "GET":
+            return self.recursos[ruta]
         return {}
 
     def _job(self, accion, cuerpo):
@@ -73,7 +75,10 @@ class ApiSimulada:
         for patron, error in self.fallas.items():
             if re.search(patron, f"GET {ruta}"):
                 raise error
-        return [r for clave, r in self.recursos.items() if clave.rsplit("/", 1)[0] == ruta]
+        encontrados = [r for clave, r in self.recursos.items() if clave.rsplit("/", 1)[0] == ruta]
+        if campo == "pages":  # como el servicio real, la lista no trae el contenido de cada page
+            return [{c: r[c] for c in ("name", "domain", "display_name", "state")} for r in encontrados]
+        return encontrados
 
     def carpeta_personal(self):
         return "/Workspace/Users/persona"
