@@ -21,6 +21,7 @@ Una persona hace las preguntas a mano y un notebook mide la exactitud y la consi
 - **Va a preparar el laboratorio**: [guía técnica](docs/guia_tecnica.md).
 - **Va a hacer las preguntas**: [guía de negocio](docs/guia_negocio.md), con los prompts exactos.
 - **Quiere entender los indicadores**: [glosario de retail](docs/glosario_retail.md).
+- **Quiere llevar la ontología a otra herramienta**: [ontologías portables](docs/OntologíasPortables.md), con la comparación de formatos y la propuesta de exportación.
 
 ## Volumen de datos
 
