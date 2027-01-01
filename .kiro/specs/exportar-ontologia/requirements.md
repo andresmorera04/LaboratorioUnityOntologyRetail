@@ -2,12 +2,12 @@
 
 ## Introducción
 
-El laboratorio publica en Unity Ontology la ontología de Retail. Esta especificación permite llevarla a otras herramientas en OWL 2, el formato principal que aprobó el responsable, y en OKF como complemento. La investigación está en [OntologíasPortables.md](../../../docs/OntologíasPortables.md).
+El laboratorio publica en Unity Ontology la ontología de Retail. Esta especificación permite llevarla a otras herramientas en OWL 2, el único formato que aprobó el responsable para este primer alcance. La investigación está en [OntologíasPortables.md](../../../docs/OntologíasPortables.md).
 
 ## Límites
 
 - **Dentro del alcance**: dominios, pages publicadas, activos con dominio, columnas y relaciones de `oro`, indicadores y dimensiones de las metric views, funciones oficiales y certificación.
-- **Fuera del alcance**: Apache Ossie, importar ontologías, exportar datos de negocio y exportar los snippets que Databricks aprende por su cuenta.
+- **Fuera del alcance**: OKF, Apache Ossie, importar ontologías, exportar datos de negocio y exportar los snippets que Databricks aprende por su cuenta.
 - **Expectativas sobre sistemas vecinos**: el escenario después debe estar publicado. La exportación no lo crea ni lo corrige.
 
 ## Requisitos
@@ -44,16 +44,7 @@ El laboratorio publica en Unity Ontology la ontología de Retail. Esta especific
 3. When termina la exportación, the laboratorio shall mostrar la cantidad exportada de cada tipo de elemento.
 4. The laboratorio shall responder preguntas de negocio consultando solo el archivo exportado.
 
-### Requirement 4: OKF separado
-**Objetivo:** Como responsable, quiero que OKF sea independiente, para retirarlo sin afectar a OWL.
-
-#### Criterios de aceptación
-1. Where se elige OKF, the laboratorio shall entregar un paquete con un documento por page, tabla, metric view y función.
-2. When se elige solo OWL 2, the laboratorio shall no generar ningún archivo de OKF.
-3. The laboratorio shall exportar en OWL 2 sin depender de OKF.
-4. If no se elige ningún formato, then the laboratorio shall detenerse e indicar las opciones.
-
-### Requirement 5: Ejecución en Databricks
+### Requirement 4: Ejecución en Databricks
 **Objetivo:** Como persona técnica, quiero ejecutar la exportación en cualquier workspace, para repetirla en Free Edition, Azure y AWS.
 
 #### Criterios de aceptación
@@ -62,3 +53,4 @@ El laboratorio publica en Unity Ontology la ontología de Retail. Esta especific
 3. When se repite la exportación, the laboratorio shall conservar las anteriores.
 4. When se restablece el laboratorio completo, the laboratorio shall eliminar también el job y los archivos exportados.
 5. The guía técnica shall explicar cómo exportar, los permisos necesarios y qué hacer sin salida a internet.
+6. The laboratorio shall limitar a este notebook la instalación de `rdflib`, con versión fija. Es la única excepción al criterio 9.3 de `laboratorio-unity-ontology`, que sigue vigente para los escenarios antes y después.

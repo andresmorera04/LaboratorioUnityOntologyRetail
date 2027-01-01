@@ -39,7 +39,7 @@ Free Edition tiene una [cuota diaria de cómputo](https://docs.databricks.com/aw
 1. Abra `notebooks/ejecutar_laboratorio`.
 2. Conecte el notebook a **Serverless** y ejecute la primera celda de código para ver los parámetros.
 3. Elija el perfil y, en **Acción**, `ejecutar el escenario antes`.
-4. Ejecute todo. El notebook crea los dos jobs, inicia el primero y muestra su enlace.
+4. Ejecute todo. El notebook crea los tres jobs, inicia el primero y muestra su enlace.
 
 | Tarea | Qué hace |
 |---|---|
@@ -113,7 +113,27 @@ Siga el orden de rondas de la [guía de negocio](guia_negocio.md). El notebook `
 - **Retraso**: las tablas de sistema no se actualizan al instante. Espere unos minutos tras la última pregunta.
 - **Permisos de quien pregunta**: además de leer el catálogo, necesita `EXECUTE` para las dos funciones oficiales, que resuelven P04 y P08: ``GRANT EXECUTE ON CATALOG <catálogo> TO `<grupo>` ``.
 
-## 7. Restablecer
+## 7. Exportar la ontología
+
+El notebook `11_exportar_ontologia` guarda en OWL 2 la ontología publicada, para usarla fuera de Databricks. La comparación de formatos está en [ontologías portables](OntologíasPortables.md).
+
+1. Termine las rondas de preguntas. La exportación no cambia la ontología, pero crea archivos en el catálogo.
+2. Abra `notebooks/ejecutar_laboratorio` y elija la acción `exportar la ontología`. Inicia el job `Laboratorio retail 3: exportar ontología`.
+3. En **Catalog Explorer**, abra el volumen `exportaciones` del esquema `semantica`. Cada ejecución crea una carpeta con su fecha y hora UTC.
+
+| Archivo | Contenido |
+|---|---|
+| `ontologia_retail.owl` | OWL 2 en RDF/XML. Lo leen herramientas de ontologías, como Protégé o Microsoft Fabric IQ |
+| `ontologia_retail.ttl` | La misma ontología en Turtle, más fácil de leer |
+
+- **Comprobación**: el notebook vuelve a leer cada archivo. Si falta algo, lo nombra, termina con error y no guarda nada.
+- **Permisos en Azure y AWS**: `USE CATALOG`, `USE SCHEMA` y `SELECT` sobre el laboratorio, `CREATE VOLUME` en `semantica` y lectura del dominio `Andina Retail`.
+- **Sin salida a internet**: el notebook instala `rdflib` desde PyPI. Si el workspace lo bloquea, suba los archivos `.whl` de `rdflib` y `pyparsing` a un volumen y cambie la línea `%pip` por esa ruta.
+- **Indicadores**: OWL 2 conserva sus fórmulas como texto, pero no los calcula.
+- **Relación entre pages y activos**: la API no permite listar los enlaces de una page. Se obtiene de los activos que nombra su texto.
+- **Qué no se exporta**: borradores, datos de negocio, identificadores de personas y lo que Genie One aprende por su cuenta.
+
+## 8. Restablecer
 
 Use `99_restablecer`. Puede retirar solo el escenario después o todo el laboratorio. Pide escribir el nombre del catálogo para confirmar, y no se puede deshacer.
 

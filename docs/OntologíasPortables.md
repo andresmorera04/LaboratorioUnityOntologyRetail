@@ -1,6 +1,6 @@
 # Ontologías portables: cómo sacar de Databricks la ontología de Retail
 
-Investigación y propuesta. Consultada el 1 de enero de 2027. Issue [34](https://github.com/andresmorera04/LaboratorioUnityOntologyRetail/issues/34).
+Investigación y propuesta. Consultada el 1 de enero de 2027. Issue [34](https://github.com/andresmorera04/LaboratorioUnityOntologyRetail/issues/34). El desarrollo está en el issue [36](https://github.com/andresmorera04/LaboratorioUnityOntologyRetail/issues/36).
 
 ## Resumen
 
@@ -8,7 +8,7 @@ Investigación y propuesta. Consultada el 1 de enero de 2027. Issue [34](https:/
 2. **OWL es el formato más adecuado para la ontología de Retail.** Es un estándar del W3C, está hecho para ontologías y otras plataformas lo leen.
 3. **OWL y RDF no compiten.** Una ontología OWL se guarda y se intercambia como RDF. Al exportar en OWL se obtiene también RDF.
 4. **OWL no ejecuta indicadores.** Conserva la definición y la fórmula de "ventas netas" como texto, pero otra herramienta no puede calcularla a partir de OWL.
-5. **Propuesta:** un notebook de Databricks que lea la ontología publicada y la exporte en OWL, con OKF como segundo formato elegible. Apache Ossie se deja para cuando publique una versión estable.
+5. **Propuesta:** un notebook de Databricks que lea la ontología publicada y la exporte en OWL, con OKF como segundo formato elegible. Apache Ossie se deja para cuando publique una versión estable. El responsable eligió [solo OWL 2](#7-decisión).
 
 ## 1. Qué permite Databricks hoy
 
@@ -37,9 +37,9 @@ La rama `ontology` ofrece `GET /knowledge/export?format=TURTLE`. Revisamos [su c
 
 Su valor para el laboratorio es el **vocabulario**: define cómo expresar un dominio, una page o una tabla de Unity Catalog en RDF. Si se reutiliza, los archivos del laboratorio se parecerán a los que produzca Databricks cuando active su exportación.
 
-### Lo que no se pudo comprobar
+### Comprobación en el workspace
 
-No se leyó la ontología publicada en el workspace de Free Edition, porque el acceso de esta sesión no incluye los permisos de dominios, pages ni Unity Catalog. Tampoco se probó si el workspace responde a una ruta de exportación sin documentar. Será la primera tarea del desarrollo.
+El mismo día se comprobó en el workspace de Free Edition, ejecutando notebooks, que las rutas de exportación del prototipo abierto no existen en el servicio (`No API found`). También se exportó la ontología publicada. El detalle está en la [investigación de la especificación](../.kiro/specs/exportar-ontologia/research.md).
 
 ## 2. Los formatos
 
@@ -160,14 +160,14 @@ Se añade un tercer job, `Laboratorio retail 3: exportar ontología`, separado d
 |---|---|
 | Unitarias | Cada elemento de Retail se convierte en la clase, propiedad o concepto correcto |
 | Funcionales | El notebook genera los formatos elegidos y avisa de lo que falta |
-| Integrales | Los archivos se releen sin pérdidas y el importador abierto de Unity Catalog los acepta |
+| Integrales | Las columnas y tipos de `oro` llegan completos al archivo. El importador abierto de Unity Catalog se probó a mano, porque es un prototipo sin paquete publicado |
 | Aceptación | Los criterios de la especificación, con preguntas de negocio resueltas en SPARQL |
 
 ### Riesgos
 
 | Riesgo | Respuesta |
 |---|---|
-| Free Edition [limita la salida a internet](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations) y la exportación necesita la librería `rdflib`. Un usuario [indica que PyPI sí responde](https://community.databricks.com/t5/databricks-free-edition-help/whitelist-for-outbound-network-access/td-p/146591) | Comprobarlo en la primera tarea. Si falla, subir la librería a un volumen |
+| Free Edition [limita la salida a internet](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations) y la exportación necesita la librería `rdflib`. Un usuario [indica que PyPI sí responde](https://community.databricks.com/t5/databricks-free-edition-help/whitelist-for-outbound-network-access/td-p/146591) | Comprobado: PyPI responde en Free Edition. Donde esté bloqueado, subir la librería a un volumen |
 | Databricks activa su propia exportación | Comparar resultados y conservar la del laboratorio solo si aporta indicadores y tablas |
 | La API de Domains está en versión preliminar pública | Mantener su lectura en un solo módulo |
 | Alguien espera calcular indicadores desde OWL | Indicarlo en la guía y en el propio archivo |
@@ -189,10 +189,12 @@ Se añade un tercer job, `Laboratorio retail 3: exportar ontología`, separado d
 6. Notebook, job y guía técnica.
 7. Ejecución en Free Edition. Después, en Azure.
 
-## 7. Decisión pendiente
+## 7. Decisión
+
+El 1 de enero de 2027, el responsable eligió **solo OWL 2** para el primer alcance. OKF y Apache Ossie quedan fuera. La propuesta de la sección anterior se conserva como se presentó, y lo construido está en la [especificación](../.kiro/specs/exportar-ontologia/requirements.md). Estas eran las opciones:
 
 | Opción | Qué se entrega |
 |---|---|
-| **OWL y OKF** (recomendada) | Ontología formal para otras plataformas y reglas legibles para personas y agentes |
-| Solo OWL | Ontología formal en `.owl` y `.ttl` |
+| OWL y OKF (recomendada en la propuesta) | Ontología formal para otras plataformas y reglas legibles para personas y agentes |
+| **Solo OWL** (elegida) | Ontología formal en `.owl` y `.ttl` |
 | OWL, OKF y Ossie | Lo anterior más un modelo de métricas experimental, que hoy solo funcionaría sobre Databricks |

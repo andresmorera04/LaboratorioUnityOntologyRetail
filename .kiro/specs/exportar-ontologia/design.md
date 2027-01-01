@@ -2,9 +2,9 @@
 
 ## Visión general
 
-**Propósito**: exportar desde Databricks la ontología publicada, en OWL 2 y, como complemento, en OKF.
+**Propósito**: exportar desde Databricks la ontología publicada, en OWL 2.
 
-**Enfoque**: un lector convierte lo publicado en un modelo en memoria. Cada formato lo traduce por su cuenta. Un proceso común comprueba y guarda.
+**Enfoque**: un lector convierte lo publicado en un modelo en memoria. `owl.py` lo traduce. Un proceso común comprueba y guarda.
 
 ## Compromisos de límites
 
@@ -13,11 +13,11 @@
 
 ### Fuera de límites
 - Publicar o corregir la ontología, que corresponde a `lab_retail.ontologia`.
-- Apache Ossie.
+- OKF y Apache Ossie, que el responsable dejó fuera de este primer alcance.
 
 ### Dependencias permitidas
 - `lab_retail.api`, `lab_retail.configuracion` y las rutas de `lab_retail.ontologia`.
-- `rdflib`, solo dentro de `owl.py` y del notebook. `okf.py` y `owl.py` no se importan entre sí.
+- `rdflib`, solo dentro de `owl.py` y del notebook.
 
 ### Condiciones de revalidación
 - Un cambio en la API de Domains o de Pages.
@@ -31,13 +31,12 @@
 | `src/lab_retail/exportacion/modelo.py` | Clases de datos de la ontología, sin dependencias |
 | `src/lab_retail/exportacion/lectura.py` | Lee el workspace y construye el modelo |
 | `src/lab_retail/exportacion/owl.py` | Modelo a OWL 2, comprobación y preguntas en SPARQL |
-| `src/lab_retail/exportacion/okf.py` | Modelo a paquete OKF y su comprobación |
-| `src/lab_retail/exportacion/proceso.py` | Elige formatos, comprueba y guarda |
+| `src/lab_retail/exportacion/proceso.py` | Lee, traduce, comprueba y guarda |
 | `notebooks/11_exportar_ontologia.py` | Parámetros, ejecución y demostración |
 | `src/lab_retail/orquestacion.py` | Tercer job |
 | `notebooks/ejecutar_laboratorio.py` | Acción para iniciarlo |
 | `src/lab_retail/restablecer.py` | Elimina el tercer job. El volumen se elimina con su esquema |
-| `pyproject.toml` | `rdflib` para las pruebas |
+| `pyproject.toml` | `rdflib` y `pyparsing` para las pruebas |
 | `docs/guia_tecnica.md` | Uso, permisos y límites |
 
 ## Flujo
@@ -49,9 +48,7 @@ flowchart LR
   C[Definición de las metric views] --> L
   L --> M[modelo]
   M --> O[owl]
-  M --> K[okf]
   O --> P[proceso: releer y comparar]
-  K --> P
   P -- completo --> V[Volumen semantica.exportaciones]
   P -- falta algo --> X[Se detiene sin guardar]
 ```
@@ -71,10 +68,6 @@ flowchart LR
 - **Identificadores**: una base configurable más el nombre del objeto sin el catálogo.
 - **Page y activo**: se relacionan si el cuerpo nombra el activo completo, `catálogo.esquema.nombre`. Se relaciona también con cada indicador de esa metric view que el cuerpo nombre.
 
-## Correspondencia con OKF 0.2
-
-Un `.zip` con `index.md` en la raíz y en cada carpeta: `conceptos/`, `tablas/`, `metricas/` y `funciones/`. Cada documento lleva `type`, `title`, `description`, `resource`, `tags`, `status` y `generated`.
-
 ## Errores
 
 | Situación | Respuesta |
@@ -82,17 +75,15 @@ Un `.zip` con `index.md` en la raíz y en cada carpeta: `conceptos/`, `tablas/`,
 | No existe el dominio principal, o no tiene pages publicadas | Se detiene y pide ejecutar el escenario después |
 | Page en borrador | Se omite y se avisa |
 | Un archivo no contiene algo del modelo | Se detiene, lo nombra y no guarda nada |
-| Formato desconocido o ninguno | Se detiene y muestra las opciones |
 
 ## Estrategia de pruebas
 
 | Criterio | Prueba |
 |---|---|
 | 1.1, 1.2, 1.5, 1.6 | Unitarias de lectura, con contenido distinto al del repositorio |
-| 1.3, 1.4, 4.4 | Unitarias de los casos de error |
+| 1.3, 1.4 | Unitarias de los casos de error |
 | 2.1 a 2.7 | Unitarias del grafo. Integral con las columnas reales del medallón |
 | 3.1, 3.2 | Unitarias: se quita un elemento y la comprobación lo nombra. Funcional: no se guarda nada |
-| 3.3, 5.2, 5.3 | Funcionales: dos exportaciones en carpetas distintas |
+| 3.3, 4.2, 4.3 | Funcionales: dos exportaciones en carpetas distintas |
 | 3.4 | Aceptación: preguntas en SPARQL sobre el archivo guardado |
-| 4.1, 4.2, 4.3 | Funcionales, y aceptación de la independencia entre módulos |
-| 5.1, 5.4, 5.5 | Aceptación: job, restablecimiento y guía |
+| 4.1, 4.4, 4.5, 4.6 | Aceptación: job, restablecimiento y guía |
