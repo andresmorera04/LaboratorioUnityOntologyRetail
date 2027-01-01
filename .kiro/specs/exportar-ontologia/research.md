@@ -34,6 +34,22 @@ La primera ejecución descubrió dos errores que las pruebas locales no detectab
 
 El importador del prototipo abierto de Unity Catalog se ejecutó a mano sobre el `.ttl`. Reconoció los 121 elementos que su formato admite: 18 pages, 13 clases, 80 propiedades y 10 relaciones. Omite indicadores, dimensiones, funciones y certificación, porque no forman parte de su vocabulario. No se comprobó contra un servidor. No está en la suite automática, porque es un prototipo sin paquete publicado.
 
+## Pruebas dentro de Databricks
+
+El notebook `12_probar_exportacion` se ejecutó en Free Edition desde la rama, en el commit `338bce0`, sobre la ontología publicada en `lab_andina_retail_group`.
+
+| Nivel | Pruebas correctas |
+|---|---|
+| Unitarias | 31 |
+| Funcionales | 3 |
+| Aceptación | 16 |
+| Ontología publicada | 10 |
+
+- **Paso rojo**: las pruebas están en el commit `2acb441`, anterior al código que las cumple, `de48263`. En local fallaron porque el código no existía.
+- **Detección del error**: con la consulta anterior, las 10 pruebas de la ontología publicada fallaron en Free Edition con `AMBIGUOUS_REFERENCE`.
+- **Sin cambios en el catálogo**: después de las pruebas, los esquemas y el volumen `exportaciones` conservan lo que tenían.
+- **No se ejecutaron en Databricks**: las demás pruebas del repositorio, que crean sus propias tablas con Spark y Delta locales. Tampoco se probó en Azure ni en AWS, ni se creó el job.
+
 ## Decisiones
 
 - **Vocabulario `uc:` del prototipo abierto** para dominios, pages, tablas y columnas, y uno propio para lo que no cubre: indicadores, dimensiones, funciones y certificación.
