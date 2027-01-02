@@ -1,0 +1,14 @@
+{
+  "feature_name": "lectura-respuestas",
+  "created_at": "2027-01-02T04:40:00Z",
+  "updated_at": "2027-01-02T04:40:00Z",
+  "language": "es",
+  "phase": "tasks-generated",
+  "approvals": {
+    "requirements": {"generated": true, "approved": false},
+    "design": {"generated": true, "approved": false},
+    "tasks": {"generated": true, "approved": false}
+  },
+  "ready_for_implementation": false,
+  "notas": "El responsable autorizó la corrección del issue 23 el 2 de enero de 2027 (UTC). La aprobación de las tres fases se pide junto con el pull request."
+}
