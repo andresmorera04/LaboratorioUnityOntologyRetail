@@ -18,7 +18,9 @@ ESCENARIOS = ("antes", "despues")
 CANAL_PRINCIPAL = "Genie One"
 CANALES = (CANAL_PRINCIPAL, "Genie Agent")
 TODOS_LOS_CANALES = "Todos los canales"
+TODOS_LOS_USUARIOS = "Todos"
 COLUMNAS = ("escenario", "canal", "ronda", "pregunta", "elemento", "valor")
+COLUMNA_USUARIO = "usuario"  # opcional al leer: los archivos anteriores pueden no tenerla
 TOLERANCIA = 0.01
 TOLERANCIA_REDONDEO = 0.05
 ESCALAS = {
@@ -29,6 +31,35 @@ _NUMERO = re.compile(
     r"(?P<signo>[-−]?)\s*(?:us\$|usd|\$)?\s*(?P<numero>\d[\d.,]*(?:\s\d{3}\b[\d.,]*)*)\s*"
     rf"(?P<escala>(?:{'|'.join(sorted(ESCALAS, key=len, reverse=True))})\b)?"
 )
+
+
+# Periodos: números que indican cuándo, y no cuánto. Se aplican al texto sin tildes y en minúsculas.
+_MES = "(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)"
+_ANIO = r"(?<![\d.,$])(?:19|20)\d{2}(?!\d|[.,]\d)"
+_UNIDAD = r"(?:%|por ciento|usd|us\$|\$|dolares|veces|clientes)"
+_PERIODO = re.compile(
+    "|".join((
+        r"(?<!\d)\d{4}-\d{1,2}-\d{1,2}(?!\d)",
+        r"(?<!\d)\d{1,2}[/-]\d{1,2}[/-]\d{4}(?!\d)",
+        rf"(?<![\d.,])\d{{1,2}}\s+(?:de\s+)?{_MES}\b",
+        rf"\b{_MES}\s+\d{{1,2}},?\s+\d{{4}}\b",
+        r"\b(?:[qt][1-4]|fy\d{2,4})\b",
+        r"\btrimestre\s+[1-4]\b",
+        r"\b4-5-4\b",
+        r"(?<![\d.,])\d{1,3}\s+(?:dias|semanas|meses|trimestres|anos)\b",
+        rf"\b(?:en|de|del|a|al|desde|hasta|ano|vs\.?|contra|entre|y)\s+{_ANIO}",
+        # Sin preposición, un año seguido de una unidad es una cifra: "2025 clientes".
+        rf"(?<!usd )(?<!\$ ){_ANIO}(?!\s*(?:{'|'.join(ESCALAS)}|{_UNIDAD})(?![a-z])(?!\s*\d))",
+    ))
+)
+_SOLO_NUMERO = re.compile(rf"{_UNIDAD}?\s*[-−]?\s*{_UNIDAD}?\s*\d[\d.,\s]*{_UNIDAD}?\.?")
+# Cómo se reconoce la unidad de la pregunta, antes o después del número.
+_MARCAS = {
+    "%": ("", r"\s*(?:%|por ciento)"),
+    "USD": (r"(?:usd|\$)\s*$", r"\s*(?:de\s+)?(?:usd|us\$|\$|dolares)"),
+    "clientes": ("", r"\s*(?:de\s+)?clientes"),
+    "veces": ("", r"\s*veces"),
+}
 
 
 @dataclass(frozen=True)
@@ -46,6 +77,7 @@ class Respuesta:
     ronda: str
     pregunta: str
     valores: tuple[tuple[str, str], ...]  # (elemento, texto registrado)
+    usuario: str = ""
 
 
 @dataclass(frozen=True)
@@ -56,6 +88,7 @@ class Indicador:
     exactitud: float
     preguntas_repetidas: int
     consistencia: float | None  # None si ninguna pregunta se repitió
+    usuario: str = TODOS_LOS_USUARIOS
 
 
 def _normalizar(texto: str) -> str:
@@ -82,10 +115,25 @@ def _decimales_posibles(numero: str) -> list[tuple[str, int]]:
     return [(cifras, 0), (cifras, finales)] if finales == 3 else [(cifras, finales)]
 
 
+def _buscar_cifra(limpio: str, unidad: str) -> re.Match | None:
+    """Cifra de la respuesta: sin contar periodos, la primera con la unidad de la pregunta o, si no hay, la primera.
+
+    No recibe el valor de referencia, para no elegir la cifra que convenga.
+    """
+    if not _SOLO_NUMERO.fullmatch(limpio):
+        limpio = _PERIODO.sub(" | ", limpio)
+    cifras = list(_NUMERO.finditer(limpio))
+    delante, detras = _MARCAS.get(unidad, ("", ""))
+    for cifra in cifras if unidad in _MARCAS else ():
+        if delante and re.search(delante, limpio[:cifra.start("numero")]) or re.match(detras, limpio[cifra.end():]):
+            return cifra
+    return cifras[0] if cifras else None
+
+
 def leer_numero(texto: str, unidad: str = "") -> list[Numero]:
-    """Interpretaciones posibles del primer número del texto. Lista vacía si no hay ninguno."""
+    """Interpretaciones posibles de la cifra de una respuesta. Lista vacía si no hay ninguna."""
     limpio = _normalizar(texto)
-    encontrado = _NUMERO.search(limpio)
+    encontrado = _buscar_cifra(limpio, unidad)
     if not encontrado:
         return []
     escala = ESCALAS.get(encontrado["escala"] or "", 1)
@@ -144,7 +192,9 @@ def _equivalentes(una: Respuesta, otra: Respuesta) -> bool:
     return True
 
 
-def _indicador(escenario: str, canal: str, respuestas: list[Respuesta], verdad: dict) -> Indicador:
+def _indicador(
+    escenario: str, canal: str, respuestas: list[Respuesta], verdad: dict, usuario: str = TODOS_LOS_USUARIOS
+) -> Indicador:
     por_pregunta = defaultdict(list)
     for r in respuestas:
         por_pregunta[r.pregunta].append(r)
@@ -157,16 +207,25 @@ def _indicador(escenario: str, canal: str, respuestas: list[Respuesta], verdad: 
         sum(es_correcta(r, verdad) for r in respuestas) / len(respuestas),
         len(repetidas),
         estables / len(repetidas) if repetidas else None,
+        usuario,
     )
 
 
 def evaluar(respuestas: list[Respuesta], verdad: dict[str, dict[str, float]]) -> list[Indicador]:
-    """Exactitud y consistencia por escenario y canal, más una línea con todos los canales de cada escenario."""
+    """Exactitud y consistencia por escenario y canal, más una línea con todos los canales de cada escenario.
+
+    Si en un canal preguntaron varios usuarios, añade una línea por cada uno.
+    """
     indicadores = []
     for escenario in ESCENARIOS:
         propias = [r for r in respuestas if r.escenario == escenario]
         for canal in sorted({r.canal for r in propias}):
-            indicadores.append(_indicador(escenario, canal, [r for r in propias if r.canal == canal], verdad))
+            del_canal = [r for r in propias if r.canal == canal]
+            indicadores.append(_indicador(escenario, canal, del_canal, verdad))
+            usuarios = sorted({r.usuario for r in del_canal})
+            for usuario in usuarios if len(usuarios) > 1 else ():
+                suyas = [r for r in del_canal if r.usuario == usuario]
+                indicadores.append(_indicador(escenario, canal, suyas, verdad, usuario or "Sin indicar"))
         if len({r.canal for r in propias}) > 1:
             indicadores.append(_indicador(escenario, TODOS_LOS_CANALES, propias, verdad))
     return indicadores
@@ -176,7 +235,8 @@ def detalle(respuestas: list[Respuesta], verdad: dict[str, dict[str, float]]) ->
     """Una fila por respuesta, para revisar cuáles fallaron."""
     return [
         {
-            "escenario": r.escenario, "canal": r.canal, "ronda": r.ronda, "pregunta": r.pregunta,
+            "escenario": r.escenario, "canal": r.canal, "usuario": r.usuario, "ronda": r.ronda,
+            "pregunta": r.pregunta,
             "respuesta": "; ".join(f"{e}: {t}" if e else t for e, t in r.valores),
             "referencia": "; ".join(
                 f"{v:,.2f}" if e == CLAVE_UNICA else f"{e}: {v:,.2f}" for e, v in verdad[r.pregunta].items()
@@ -198,7 +258,7 @@ def plantilla(verdad_elementos: dict[str, list[str]] | None = None, rondas: int 
     elementos = {"P06": [""] * 5, "P11": [""] * 8} | (verdad_elementos or {})
     salida = io.StringIO()
     escritor = csv.writer(salida, delimiter=";", lineterminator="\n")
-    escritor.writerow(COLUMNAS)
+    escritor.writerow((*COLUMNAS, COLUMNA_USUARIO))
     for escenario in ESCENARIOS:
         for canal in CANALES:
             if escenario == "antes" and canal != CANAL_PRINCIPAL:
@@ -206,7 +266,7 @@ def plantilla(verdad_elementos: dict[str, list[str]] | None = None, rondas: int 
             for ronda in range(1, rondas + 1 if canal == CANAL_PRINCIPAL else 2):
                 for p in PREGUNTAS:
                     for elemento in elementos.get(p.id, [""]):
-                        escritor.writerow((escenario, canal, ronda, p.id, elemento, ""))
+                        escritor.writerow((escenario, canal, ronda, p.id, elemento, "", ""))
     return salida.getvalue()
 
 
@@ -218,6 +278,7 @@ def leer_respuestas(contenido: str) -> list[Respuesta]:
     faltan = set(COLUMNAS) - set(lector.fieldnames or [])
     if faltan:
         raise ValueError(f"Al archivo de respuestas le faltan las columnas: {', '.join(sorted(faltan))}")
+    columna_usuario = next((c for c in lector.fieldnames if _normalizar(c or "").startswith(COLUMNA_USUARIO)), None)
     grupos = defaultdict(list)
     for linea, fila in enumerate(lector, start=2):
         valor = (fila["valor"] or "").strip()
@@ -226,9 +287,13 @@ def leer_respuestas(contenido: str) -> list[Respuesta]:
         escenario, pregunta = _normalizar(fila["escenario"]), fila["pregunta"].strip().upper()
         if escenario not in ESCENARIOS or pregunta not in UNIDADES:
             raise ValueError(f"Línea {linea}: el escenario '{escenario}' o la pregunta '{pregunta}' no existen")
-        clave = (escenario, fila["canal"].strip(), fila["ronda"].strip(), pregunta)
+        usuario = (fila[columna_usuario] or "").strip() if columna_usuario else ""
+        clave = (escenario, fila["canal"].strip(), fila["ronda"].strip(), pregunta, usuario)
         grupos[clave].append(((fila["elemento"] or "").strip(), valor))
-    return [Respuesta(*clave, tuple(valores)) for clave, valores in grupos.items()]
+    return [
+        Respuesta(escenario, canal, ronda, pregunta, tuple(valores), usuario)
+        for (escenario, canal, ronda, pregunta, usuario), valores in grupos.items()
+    ]
 
 
 def leer_archivo(ruta: str | Path) -> list[Respuesta]:

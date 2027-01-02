@@ -51,14 +51,16 @@ El recorrido completo tiene 16 preguntas y tres rondas por escenario. Si dispone
 
 ## Cómo anotar cada respuesta
 
-El archivo tiene una fila por respuesta. Complete solo dos columnas:
+El archivo tiene una fila por respuesta. Complete estas columnas:
 
 | Columna | Qué escribir |
 |---|---|
 | `valor` | Solo la cifra, tal como aparece, con sus separadores y su unidad. Por ejemplo `1,57 mil millones` o `29,1 %` |
 | `elemento` | Solo en P06 y P11: el país o la categoría de esa fila |
+| `usuario` | Quién hizo la pregunta, con un nombre genérico como `Usuario 1`. No escriba el correo |
 
 - Si Genie One no da una cifra, escriba lo que respondió. Contará como respuesta no correcta.
+- Si pega una frase, el evaluador descarta las fechas y busca la cifra. Con dos cifras de la misma unidad usa la primera, por eso conviene escribir solo una.
 - Si no hizo la pregunta, deje la fila vacía.
 - Si usa otro canal, copie las filas y cambie el nombre en la columna `canal`.
 
@@ -134,7 +136,7 @@ Compare además P01, P02, P05 y P16 con el **Tablero oficial de desempeño retai
 ## Parte 6. El resultado
 
 1. Entregue el archivo a la persona técnica, que lo sube al volumen y ejecuta el notebook `09_evaluar`.
-2. Lea la tabla de resultados. Cada fila es un escenario y un canal.
+2. Lea la tabla de resultados. Cada fila es un escenario y un canal. Si preguntaron varias personas, hay además una fila por usuario, y la fila `Todos` muestra si obtienen lo mismo.
 3. Revise en el detalle las respuestas marcadas como no correctas.
 
 | Si observa | Significa |
