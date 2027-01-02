@@ -21,7 +21,7 @@ Una persona hace las preguntas a mano y un notebook mide la exactitud y la consi
 - **Va a preparar el laboratorio**: [guía técnica](docs/guia_tecnica.md).
 - **Va a hacer las preguntas**: [guía de negocio](docs/guia_negocio.md), con los prompts exactos.
 - **Quiere entender los indicadores**: [glosario de retail](docs/glosario_retail.md).
-- **Quiere llevar la ontología a otra herramienta**: [ontologías portables](docs/OntologíasPortables.md), con la comparación de formatos y la propuesta de exportación.
+- **Quiere llevar la ontología a otra herramienta**: [ontologías portables](docs/OntologíasPortables.md), con la comparación de formatos, y [cómo exportarla](docs/guia_tecnica.md) en OWL 2.
 
 ## Volumen de datos
 
@@ -36,6 +36,7 @@ El perfil `completo` genera 35 meses de historia: 60 millones de líneas de vent
 | `ontologia/` | Dominios y pages en texto, para que los revise cualquier persona |
 | `docs/` | Guías y glosario |
 | `tests/` | Pruebas unitarias, funcionales, integrales y de aceptación |
+| `tests_databricks/` | Pruebas de la exportación que se ejecutan dentro de Databricks |
 | `.kiro/` | Especificación del proyecto con cc-sdd |
 
 ## Compatibilidad

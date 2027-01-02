@@ -1,13 +1,14 @@
 # Databricks notebook source
 # MAGIC %md
 # MAGIC # Ejecutar el laboratorio
-# MAGIC Punto de entrada para la persona que opera el laboratorio. Crea o actualiza los dos jobs y, si se le pide, inicia uno.
+# MAGIC Punto de entrada para la persona que opera el laboratorio. Crea o actualiza los tres jobs y, si se le pide, inicia uno.
 # MAGIC
 # MAGIC | Acción | Cuándo usarla |
 # MAGIC |---|---|
 # MAGIC | `solo crear los jobs` | Para revisarlos antes de ejecutarlos |
 # MAGIC | `ejecutar el escenario antes` | Primero. Carga los datos y crea las vistas heredadas |
 # MAGIC | `ejecutar el escenario después` | Solo cuando la primera ronda de preguntas ya esté registrada |
+# MAGIC | `exportar la ontología` | Después del escenario después y de las rondas de preguntas. Solo lee la ontología y guarda archivos |
 
 # COMMAND ----------
 
@@ -24,6 +25,7 @@ ACCIONES = {
     "solo crear los jobs": None,
     "ejecutar el escenario antes": orquestacion.ANTES,
     "ejecutar el escenario después": orquestacion.DESPUES,
+    "exportar la ontología": orquestacion.EXPORTAR,
 }
 lab = entorno.iniciar(dbutils)
 dbutils.widgets.text("warehouse_id", "", "SQL warehouse (vacío: el primero)")

@@ -21,8 +21,8 @@ def niveles(tareas):
     return [list(nivel.values()).count(n) for n in set(nivel.values())]
 
 
-def test_hay_un_job_por_escenario_y_respetan_el_limite_de_tareas(jobs):
-    assert set(jobs) == {o.ANTES, o.DESPUES}
+def test_hay_un_job_por_escenario_y_otro_para_exportar_y_respetan_el_limite_de_tareas(jobs):
+    assert set(jobs) == {o.ANTES, o.DESPUES, o.EXPORTAR}
     for job in jobs.values():
         assert max(niveles(job["tasks"])) <= 5
         assert job["max_concurrent_runs"] == 1
@@ -51,7 +51,7 @@ def test_publicar_dos_veces_no_duplica_los_jobs(lab):
     api = ApiSimulada()
     primero = o.publicar(api, lab, "/notebooks")
     assert o.publicar(api, lab, "/otra") == primero
-    assert api.cuantas("POST", "/jobs/create") == 2
+    assert api.cuantas("POST", "/jobs/create") == 3
     assert api.recursos[f"{o.RUTA}/list/{primero[o.ANTES]}"]["settings"]["tasks"][0]["notebook_task"][
         "notebook_path"
     ].startswith("/otra/")
