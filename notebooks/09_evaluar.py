@@ -39,18 +39,22 @@ if not respuestas:
 # MAGIC ## Resultado
 # MAGIC - **Exactitud**: respuestas correctas entre respuestas registradas.
 # MAGIC - **Consistencia**: preguntas que dieron siempre el mismo valor, entre las que se hicieron más de una vez.
+# MAGIC - **Usuario**: la fila `Todos` compara a todas las personas. Si preguntó más de una, cada una tiene además su fila.
 
 # COMMAND ----------
 
 NOMBRES = {"antes": "Antes", "despues": "Después"}
 filas = [
     (
-        NOMBRES[i.escenario], i.canal, i.respuestas, f"{i.exactitud:.0%}", i.preguntas_repetidas,
+        NOMBRES[i.escenario], i.canal, i.usuario, i.respuestas, f"{i.exactitud:.0%}", i.preguntas_repetidas,
         "Sin repeticiones" if i.consistencia is None else f"{i.consistencia:.0%}",
     )
     for i in evaluacion.evaluar(respuestas, verdad)
 ]
-columnas = "`Escenario` string, `Canal` string, `Respuestas` int, `Exactitud` string, `Preguntas repetidas` int, `Consistencia` string"
+columnas = (
+    "`Escenario` string, `Canal` string, `Usuario` string, `Respuestas` int, `Exactitud` string, "
+    "`Preguntas repetidas` int, `Consistencia` string"
+)
 display(spark.createDataFrame(filas, columnas))
 
 # COMMAND ----------
