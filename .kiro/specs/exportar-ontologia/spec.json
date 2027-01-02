@@ -19,5 +19,5 @@
     }
   },
   "ready_for_implementation": true,
-  "notas": "El responsable autorizó implementar la propuesta de docs/OntologíasPortables.md el 1 de enero de 2027 y limitó el primer alcance a OWL 2, sin OKF ni Apache Ossie. Aprobó las tres fases el 2 de enero de 2027 (UTC), al aprobar el pull request 37. El mismo día autorizó completar las pruebas dentro de Databricks, que son el requisito 5 y las tareas 6 y 7."
+  "notas": "El responsable autorizó implementar la propuesta de docs/OntologíasPortables.md el 1 de enero de 2027 y limitó el primer alcance a OWL 2, sin OKF ni Apache Ossie. Aprobó las tres fases el 2 de enero de 2027 (UTC), al aprobar el pull request 37. El 1 de enero también autorizó completar las pruebas dentro de Databricks, que son el requisito 5 y las tareas 6 y 7."
 }
